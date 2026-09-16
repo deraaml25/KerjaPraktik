@@ -8,6 +8,7 @@ use App\Models\PerangkatDesa;
 use App\Models\PjKades;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PjKadesController extends Controller
 {
@@ -50,6 +51,11 @@ class PjKadesController extends Controller
 
         $statusText = $request->status_verifikasi === 'valid' ? 'Valid' : 'Tidak Sesuai';
 
+        $pjkades = $checklist->pjkades;
+        if ($pjkades && $pjkades->status === 'submitted') {
+            $pjkades->update(['status' => 'diproses']);
+        }
+
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
@@ -78,6 +84,10 @@ class PjKadesController extends Controller
         foreach ($pjkades->checklists as $checklist) {
             $status = isset($statuses[$checklist->id]) ? 'valid' : 'menunggu';
             $checklist->update(['status_verifikasi' => $status]);
+        }
+        
+        if ($pjkades->status === 'submitted') {
+            $pjkades->update(['status' => 'diproses']);
         }
 
         return back()->with('success', 'Semua centang dokumen berhasil disimpan!');
@@ -120,6 +130,8 @@ class PjKadesController extends Controller
 
         if ($request->filled('status_baru')) {
             $updateData['status'] = $request->status_baru;
+        } elseif ($pjkades->status === 'submitted') {
+            $updateData['status'] = 'diproses';
         }
 
         $pjkades->update($updateData);

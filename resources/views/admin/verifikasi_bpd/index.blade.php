@@ -5,12 +5,12 @@
         <div class="border-b border-border mb-6">
             <nav class="flex space-x-8" aria-label="Tabs">
                 <button @click="tab = 'data'" 
-                        :class="tab === 'data' ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-ink hover:border-gray-300'"
+                        :class="tab === 'data' ? 'border-blue-700 text-blue-700' : 'border-transparent text-muted hover:text-ink hover:border-gray-300'"
                         class="border-b-2 py-4 px-1 text-sm font-semibold transition-colors">
                     Semua Data
                 </button>
                 <button @click="tab = 'verifikasi'" 
-                        :class="tab === 'verifikasi' ? 'border-primary text-primary' : 'border-transparent text-muted hover:text-ink hover:border-gray-300'"
+                        :class="tab === 'verifikasi' ? 'border-blue-700 text-blue-700' : 'border-transparent text-muted hover:text-ink hover:border-gray-300'"
                         class="border-b-2 py-4 px-1 text-sm font-semibold transition-colors relative flex items-center">
                     Verifikasi Usulan
                     @if($pending->total() > 0)
@@ -42,14 +42,23 @@
 
         <!-- Tab Content: Data BPD -->
         <div x-show="tab === 'data'" style="display: none;" x-transition>
-            <div class="mb-6 flex justify-end">
-                <form action="{{ route('admin.bpd.index') }}" method="GET" class="w-full md:flex-1">
-                    <div class="relative rounded-md shadow-sm">
-                        <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-                            <span class="material-symbols-outlined text-gray-400 text-[20px]">search</span>
+            <div class="mb-6">
+                <form action="{{ route('admin.bpd.index') }}" method="GET" class="w-full">
+                    <div class="flex gap-4">
+                        <div class="relative flex-grow rounded-md shadow-sm">
+                            <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+                                <span class="material-symbols-outlined text-gray-400 text-[20px]">search</span>
+                            </div>
+                            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, jabatan, desa"
+                                class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
                         </div>
-                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama, jabatan, desa..."
-                            class="block w-full rounded-md border-0 py-2 pl-10 pr-3 text-gray-900 ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6">
+                        <div class="w-48">
+                            <select name="status" onchange="this.form.submit()" class="block w-full rounded-md border-0 py-2 pl-3 pr-10 text-gray-900 ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary sm:text-sm sm:leading-6 bg-white cursor-pointer">
+                                <option value="">Semua Status ({{ \App\Models\Bpd::count() }})</option>
+                                <option value="aktif" {{ request('status') === 'aktif' ? 'selected' : '' }}>Aktif</option>
+                                <option value="nonaktif" {{ request('status') === 'nonaktif' ? 'selected' : '' }}>Nonaktif</option>
+                            </select>
+                        </div>
                     </div>
                 </form>
             </div>
@@ -148,9 +157,9 @@
                             <tr>
                                 <th class="px-6 py-4 font-bold text-ink">Desa</th>
                                 <th class="px-6 py-4 font-bold text-ink">Data Lama / Saat Ini</th>
-                                <th class="px-6 py-4 font-bold text-ink">Jenis Usulan</th>
+                                <th class="px-6 py-4 font-bold text-ink text-center">Jenis Usulan</th>
                                 <th class="px-6 py-4 font-bold text-ink">Data Baru (Draft)</th>
-                                <th class="px-6 py-4 font-bold text-ink text-right">Aksi</th>
+                                <th class="px-6 py-4 font-bold text-ink text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-border">
@@ -170,15 +179,15 @@
                                             <div class="text-xs text-muted">SK: {{ $item->no_sk_terakhir ?? '-' }}</div>
                                         @endif
                                     </td>
-                                    <td class="px-6 py-4">
+                                    <td class="px-6 py-4 text-center">
                                         @if($item->status_verifikasi === 'pending_tambah')
-                                            <span class="px-2 py-1 bg-blue-100 text-blue-700 rounded text-xs font-bold">Tambah Data</span>
+                                            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold inline-flex justify-center" style="min-width: 100px;">Tambah Data</span>
                                         @elseif($item->status_verifikasi === 'pending_ubah')
-                                            <span class="px-2 py-1 bg-yellow-100 text-yellow-700 rounded text-xs font-bold">Ubah Data</span>
+                                            <span class="px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold inline-flex justify-center" style="min-width: 100px;">Ubah Data</span>
                                         @elseif($item->status_verifikasi === 'pending_nonaktif')
-                                            <span class="px-2 py-1 bg-red-100 text-red-700 rounded text-xs font-bold">Nonaktifkan</span>
+                                            <span class="px-3 py-1 bg-red-100 text-red-700 rounded-full text-xs font-bold inline-flex justify-center" style="min-width: 100px;">Nonaktifkan</span>
                                         @elseif($item->status_verifikasi === 'pending_aktif')
-                                            <span class="px-2 py-1 bg-green-100 text-green-700 rounded text-xs font-bold">Aktifkan Kembali</span>
+                                            <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold inline-flex justify-center" style="min-width: 100px;">Aktifkan</span>
                                         @endif
                                     </td>
                                     <td class="px-6 py-4">
@@ -206,15 +215,15 @@
                                             <span class="text-muted italic">-</span>
                                         @endif
                                     </td>
-                                    <td class="px-6 py-4 text-right">
-                                        <div class="flex items-center justify-end gap-2">
+                                    <td class="px-6 py-4 text-center">
+                                        <div class="flex items-center justify-center gap-2">
                                             <form action="{{ route('admin.bpd.approve', $item->id) }}" method="POST" onsubmit="return confirm('Setujui usulan ini?');">
                                                 @csrf
-                                                <button type="submit" class="px-3 py-1.5 bg-green-100 text-green-800 border border-green-200 text-xs font-bold rounded hover:bg-green-200">Setujui</button>
+                                                <button type="submit" class="px-3 py-1.5 bg-green-100 text-green-800 border border-green-200 text-xs font-bold rounded-full hover:bg-green-200">Setujui</button>
                                             </form>
                                             <form action="{{ route('admin.bpd.reject', $item->id) }}" method="POST" onsubmit="return confirm('Tolak usulan ini?');">
                                                 @csrf
-                                                <button type="submit" class="px-3 py-1.5 bg-red-100 text-red-800 border border-red-200 text-xs font-bold rounded hover:bg-red-200">Tolak</button>
+                                                <button type="submit" class="px-3 py-1.5 bg-red-100 text-red-800 border border-red-200 text-xs font-bold rounded-full hover:bg-red-200">Tolak</button>
                                             </form>
                                         </div>
                                     </td>

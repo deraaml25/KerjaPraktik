@@ -1,16 +1,6 @@
 <x-app-layout>
     @section('title', 'Rencana P3D')
 
-    <div class="flex items-center justify-between mb-6 mt-1">
-        <div>
-            <p class="text-muted text-sm mt-1">Kelola data formasi jabatan perangkat desa yang kosong beserta rencana pelaksanaan P3D dan anggarannya.</p>
-        </div>
-        <a href="{{ route('desa.rencana-p3d.create') }}"
-            class="inline-flex items-center px-4 py-2 bg-primary text-white text-sm font-medium rounded-btn hover:bg-primary-light hover:-translate-y-0.5 hover:shadow-lg transition-all active:scale-95 shadow-sm">
-            <svg class="w-5 h-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-            Input Data P3D Baru
-        </a>
-    </div>
 
     @if(session('success'))
         <div class="p-4 bg-green-50 text-green-800 rounded-lg border border-green-200 text-sm mb-6 font-medium">
@@ -25,7 +15,16 @@
     @endif
 
     {{-- Table --}}
-    <div class="bg-white rounded-card shadow-sm border border-border overflow-hidden">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 transition-shadow duration-300 hover:shadow-md">
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h3 class="text-lg font-bold text-slate-900">Daftar Pengajuan Rencana P3D</h3>
+            </div>
+            <a href="{{ route('desa.rencana-p3d.create') }}" class="bg-[#0A1A3A] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-blue-900 transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+                Input Data P3D Baru
+            </a>
+        </div>
         <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-border">
                 <thead class="bg-gray-50">
@@ -48,7 +47,7 @@
                                 <div class="text-xs text-muted mt-0.5 text-center">{{ $item->created_at->format('d/m/y') }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-100">
                                     {{ $item->jumlah_formasi_kosong }} Formasi
                                 </span>
                             </td>
@@ -74,15 +73,15 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($item->status === 'disetujui')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-100 text-blue-800" style="width: 180px;">
                                         Disetujui Admin
                                     </span>
                                 @elseif($item->status === 'dikirim')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                        Dikirim / Proses
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-green-100 text-green-800" style="width: 180px;">
+                                        Diproses
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-100 text-red-800" style="width: 180px;">
                                         Draft
                                     </span>
                                 @endif
@@ -90,18 +89,16 @@
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
                                 <div class="flex items-center justify-center gap-2">
                                     <a href="{{ route('desa.rencana-p3d.edit', $item->id) }}"
-                                        class="inline-flex items-center px-3 py-1 bg-yellow-50 text-yellow-700 hover:bg-yellow-100 border border-yellow-200 text-xs font-semibold rounded-btn transition-colors">
-                                        <span class="material-symbols-outlined text-[14px] mr-1">edit</span>
-                                        Ubah
+                                        class="inline-flex items-center px-2 py-1.5 bg-yellow-50 text-yellow-700 hover:bg-yellow-100 hover:text-yellow-800 text-xs font-medium rounded border border-yellow-200 transition-all hover:scale-105" title="Ubah">
+                                        <span class="material-symbols-outlined text-[16px]">edit</span>
                                     </a>
                                     <form action="{{ route('desa.rencana-p3d.destroy', $item->id) }}" method="POST"
                                         onsubmit="return confirm('Apakah Anda yakin ingin menghapus data rencana P3D ini?')">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit"
-                                            class="inline-flex items-center px-3 py-1 bg-red-50 text-red-700 hover:bg-red-100 border border-red-200 text-xs font-semibold rounded-btn transition-colors">
-                                            <span class="material-symbols-outlined text-[14px] mr-1">delete</span>
-                                            Hapus
+                                            class="inline-flex items-center px-2 py-1.5 bg-red-50 text-red-600 hover:bg-red-100 hover:text-red-700 text-xs font-medium rounded border border-red-200 transition-all hover:scale-105" title="Hapus">
+                                            <span class="material-symbols-outlined text-[16px]">delete</span>
                                         </button>
                                     </form>
                                 </div>

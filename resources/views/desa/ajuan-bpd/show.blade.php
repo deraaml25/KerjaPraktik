@@ -28,12 +28,13 @@
             {{-- Header Card --}}
             @php
                 $statusBadge = match($ajuanBpd->status) {
-                    'draft'               => ['label' => 'Draft', 'css' => 'bg-gray-400 text-white'],
-                    'revisi'              => ['label' => 'Perlu Perbaikan', 'css' => 'bg-red-500 text-white'],
-                    'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'css' => 'bg-blue-500 text-white'],
-                    'diproses'            => ['label' => 'Sedang Diproses', 'css' => 'bg-yellow-400 text-yellow-900'],
-                    'selesai'             => ['label' => 'Selesai', 'css' => 'bg-green-500 text-white'],
-                    default               => ['label' => $ajuanBpd->status, 'css' => 'bg-gray-400 text-white'],
+                    'draft'               => ['label' => 'DRAFT', 'css' => 'bg-gray-100 text-gray-800'],
+                    'revisi'              => ['label' => 'REVISI', 'css' => 'bg-red-100 text-red-800'],
+                    'menunggu_verifikasi' => ['label' => 'MENUNGGU VERIFIKASI', 'css' => 'bg-yellow-100 text-yellow-800'],
+                    'diproses'            => ['label' => 'SEDANG DIPROSES', 'css' => 'bg-green-100 text-green-800'],
+                    'selesai'             => ['label' => 'SELESAI', 'css' => 'bg-blue-100 text-blue-800'],
+                    'ditolak'             => ['label' => 'DITOLAK', 'css' => 'bg-red-100 text-red-800'],
+                    default               => ['label' => $ajuanBpd->status, 'css' => 'bg-gray-100 text-gray-800'],
                 };
             @endphp
 
@@ -49,9 +50,11 @@
                             @endforeach
                         </div>
                     </div>
-                    <span class="px-3 py-1.5 rounded-full text-xs font-bold shadow-sm {{ $statusBadge['css'] }}">
-                        {{ $statusBadge['label'] }}
-                    </span>
+                    <div class="mt-1">
+                        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase shadow-sm {{ $statusBadge['css'] }}">
+                            {{ $statusBadge['label'] }}
+                        </span>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-2 gap-3 bg-black/10 rounded-xl p-4 border border-white/10">
                     <div>
@@ -68,10 +71,11 @@
             </div>
 
             {{-- Dokumen Persyaratan --}}
-            <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden mt-6" x-data="{ isSubmitting: false }">
-                <form method="POST" action="{{ route('desa.ajuan-bpd.bulkUpload', $ajuanBpd->id) }}" enctype="multipart/form-data" @submit="isSubmitting = true">
+            <div class="mt-6" x-data="{ isSubmitting: false }">
+                <form method="POST" action="{{ route('desa.ajuan-bpd.bulkUpload', $ajuanBpd->id) }}" enctype="multipart/form-data" @submit="isSubmitting = true" class="space-y-6">
                     @csrf
-                    <div class="px-6 py-4 border-b border-border bg-gray-50 flex flex-wrap justify-between items-center gap-3">
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-4 border-b border-border bg-gray-50 flex flex-wrap justify-between items-center gap-3">
                         <div>
                             <h3 class="text-base font-display font-semibold text-ink">Daftar Dokumen Persyaratan & Checklist</h3>
                             <p class="text-xs text-muted mt-0.5">Unggah dokumen sesuai persyaratan.</p>
@@ -90,6 +94,8 @@
                                 </div>
                                 
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 lg:gap-4 flex-shrink-0">
+
+
                                     @if($item->status == 'terverifikasi')
                                         <div class="flex items-center text-success text-sm font-medium whitespace-nowrap">
                                             <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -101,7 +107,7 @@
                                             Tidak Memenuhi
                                         </div>
                                     @else
-                                        <span class="text-xs text-muted italic">Belum Diperiksa</span>
+                                        <span class="text-xs text-muted italic whitespace-nowrap">Belum Diperiksa</span>
                                     @endif
                                 </div>
                             </div>
@@ -115,55 +121,71 @@
                             <div class="py-12 text-center text-muted text-sm">Tidak ada checklist dokumen untuk ajuan ini.</div>
                         @endforelse
                     </div>
+                    </div>
 
                     @if($ajuanBpd->metode === 'online')
                         @if(in_array($ajuanBpd->status, ['draft', 'revisi']))
-                            <div class="px-6 py-6 bg-white border-t border-border">
+                            <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                                <div class="px-6 py-6 bg-white">
                                 @if($ajuanBpd->berkas_zip)
-                                    <div class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-gray-50 border border-border rounded-lg shadow-sm gap-3">
-                                        <div class="flex items-center text-sm font-medium text-ink">
-                                            <span class="material-symbols-outlined text-[20px] text-primary mr-2">folder_zip</span>
-                                            Berkas Keseluruhan Persyaratan (ZIP/PDF)
+                                    <div class="mb-5 border border-border rounded-lg overflow-hidden shadow-sm">
+                                        <div class="flex flex-col sm:flex-row sm:items-center justify-between p-4 bg-gray-50 border-b border-border gap-3">
+                                            <div class="flex items-center text-base font-semibold text-ink">
+                                                Berkas Keseluruhan Persyaratan
+                                            </div>
+                                            <div class="flex items-center gap-3">
+                                                <span class="text-sm text-success font-medium flex items-center">
+                                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                                                    Telah diunggah
+                                                </span>
+                                                <a href="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                                                    <span class="material-symbols-outlined text-[18px]">download</span> Unduh
+                                                </a>
+                                            </div>
                                         </div>
-                                        <div class="flex items-center gap-3">
-                                            <span class="text-sm text-success font-medium flex items-center">
-                                                <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                                Telah diunggah
-                                            </span>
-                                            <a href="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" target="_blank" class="inline-flex items-center text-sm text-primary hover:text-primary-light font-medium bg-primary-soft/10 px-4 py-2 rounded-lg transition-colors">
-                                                Unduh / Lihat Berkas
-                                            </a>
+                                        <div style="height: calc(100vh - 200px); min-height: 600px;" class="w-full bg-gray-200 p-2">
+                                            <iframe src="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" class="w-full h-full rounded shadow-sm border border-gray-300" frameborder="0"></iframe>
                                         </div>
                                     </div>
                                     <label class="block text-sm font-medium text-ink mb-2">Ganti Berkas Keseluruhan (.ZIP / .RAR / .PDF)</label>
                                 @else
                                     <label class="block text-sm font-medium text-ink mb-2">Unggah Keseluruhan Persyaratan (.ZIP / .RAR / .PDF)</label>
                                 @endif
-                                <input type="file" name="berkas_zip" accept=".zip,.rar,.pdf" 
+                                <input type="file" name="berkas_zip[]" accept=".zip,.rar,.pdf,.jpg,.jpeg,.png" multiple
                                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-light file:cursor-pointer cursor-pointer focus:outline-none border border-border rounded-md p-2">
+                                </div>
                             </div>
                         @elseif($ajuanBpd->berkas_zip)
-                            <div class="px-6 py-5 bg-gray-50 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="flex items-center text-sm font-medium text-ink">
-                                    <span class="material-symbols-outlined text-[20px] text-primary mr-2">folder_zip</span>
-                                    Berkas Keseluruhan Persyaratan (ZIP/PDF)
+                            <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                                <div class="bg-white overflow-hidden">
+                                    <div class="px-6 py-4 bg-gray-50 border-b border-border flex items-center justify-between">
+                                        <div class="flex items-center text-base font-semibold text-ink">
+                                            Berkas Keseluruhan Persyaratan
+                                        </div>
+                                        <a href="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                                            <span class="material-symbols-outlined text-[18px]">download</span> Unduh
+                                        </a>
+                                    </div>
+                                    <div style="height: calc(100vh - 200px); min-height: 600px;" class="w-full bg-gray-200 p-2">
+                                        <iframe src="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" class="w-full h-full rounded shadow-sm border border-gray-300" frameborder="0"></iframe>
+                                    </div>
                                 </div>
-                                <a href="{{ Storage::disk('public')->url($ajuanBpd->berkas_zip) }}" target="_blank" class="inline-flex items-center text-sm text-primary hover:text-primary-light font-medium bg-primary-soft/10 px-4 py-2 rounded-lg transition-colors">
-                                    Unduh / Lihat Berkas
-                                </a>
                             </div>
                         @endif
                     @endif
 
                     @if($ajuanBpd->catatan_admin)
-                    <div class="px-6 py-5 bg-yellow-50 border-t border-yellow-200 text-yellow-900 text-sm">
-                        <strong class="block mb-1 font-bold">Catatan dari Admin:</strong>
-                        <p class="whitespace-pre-line">{{ $ajuanBpd->catatan_admin }}</p>
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-5 bg-yellow-50 text-yellow-900 text-sm">
+                            <strong class="block mb-1 font-bold">Catatan dari Admin:</strong>
+                            <p class="whitespace-pre-line">{{ $ajuanBpd->catatan_admin }}</p>
+                        </div>
                     </div>
                     @endif
 
                     @if(in_array($ajuanBpd->status, ['draft', 'revisi']))
-                    <div class="px-6 py-5 bg-gray-50 border-t border-border flex flex-wrap items-center justify-end gap-3">
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-5 bg-gray-50 flex flex-wrap items-center justify-end gap-3">
                         <input type="hidden" name="submit_ajuan" id="is_submit_hidden" value="0">
                         <button type="submit" 
                                 onclick="document.getElementById('is_submit_hidden').value='0'"
@@ -185,6 +207,7 @@
                             <span x-show="!isSubmitting">Kirim Pengajuan (Submit)</span>
                             <span x-show="isSubmitting">Mengunggah...</span>
                         </button>
+                        </div>
                     </div>
                     @endif
                 </form>

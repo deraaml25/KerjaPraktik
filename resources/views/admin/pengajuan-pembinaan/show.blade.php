@@ -202,7 +202,7 @@
                             <label for="catatan_admin" class="block text-sm font-medium text-ink mb-1">Catatan / Balasan <span class="text-red-500">*</span></label>
                             <textarea name="catatan_admin" id="catatan_admin" rows="6" required
                                 class="w-full rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm text-sm"
-                                placeholder="Tulis balasan resmi, informasi jadwal, atau alasan penolakan...">{{ $pengajuanPembinaan->catatan_admin }}</textarea>
+                                placeholder="Tulis balasan resmi, informasi jadwal, atau alasan penolakan">{{ $pengajuanPembinaan->catatan_admin }}</textarea>
                         </div>
 
                         <button type="submit"

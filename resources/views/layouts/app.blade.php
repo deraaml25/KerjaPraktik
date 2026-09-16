@@ -139,11 +139,95 @@
                         </div>
                         <div class="flex items-center gap-4">
                             @yield('page-actions')
-                            <div class="w-px h-6 bg-slate-200 hidden md:block"></div>
-                            <button class="w-8 h-8 rounded-full bg-slate-50 shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors relative">
-                                <span class="material-symbols-outlined text-[18px]">notifications</span>
-                                <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white"></span>
-                            </button>
+                            <div class="relative" x-data="{ open: false }">
+                                <button @click="open = !open" @click.outside="open = false" class="w-8 h-8 rounded-full bg-slate-50 shadow-sm border border-slate-200 flex items-center justify-center text-slate-600 hover:bg-slate-100 transition-colors relative">
+                                    <span class="material-symbols-outlined text-[18px]">notifications</span>
+                                    <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border border-white animate-pulse"></span>
+                                </button>
+                                
+                                <div x-show="open" style="display: none;"
+                                    x-transition:enter="transition ease-out duration-100"
+                                    x-transition:enter-start="transform opacity-0 scale-95"
+                                    x-transition:enter-end="transform opacity-100 scale-100"
+                                    x-transition:leave="transition ease-in duration-75"
+                                    x-transition:leave-start="transform opacity-100 scale-100"
+                                    x-transition:leave-end="transform opacity-0 scale-95"
+                                    class="absolute right-0 mt-2 w-64 rounded-xl shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50 overflow-hidden">
+                                    <div class="px-4 py-3 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
+                                        <p class="text-xs font-bold text-gray-900">Notifikasi</p>
+                                        <span class="text-[9px] bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full font-bold">Baru</span>
+                                    </div>
+                                    <div class="py-1">
+                                        @if(auth()->user()->role === 'super_admin')
+                                            <a href="{{ route('admin.ajuan.index') }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">approval</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">Usulan e-Rekomendasi</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Tinjau ajuan dari desa</p>
+                                                </div>
+                                            </a>
+                                            <a href="{{ route('admin.pjkades.index') }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                                <div class="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">person_check</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-purple-600 transition-colors">Usulan SK Kades</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Tinjau usulan SK Kades baru</p>
+                                                </div>
+                                            </a>
+                                            <a href="{{ route('admin.perangkat.index', ['pending_page' => true]) }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                                <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">group</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Verifikasi Perangkat Desa</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Tinjau usulan perangkat baru</p>
+                                                </div>
+                                            </a>
+                                            <a href="{{ route('admin.bpd.index', ['pending_page' => true]) }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
+                                                <div class="w-8 h-8 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">account_balance</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-amber-600 transition-colors">Verifikasi Data BPD</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Tinjau usulan data BPD baru</p>
+                                                </div>
+                                            </a>
+                                        @else
+                                            <a href="{{ route('desa.ajuan.index') }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                                <div class="w-8 h-8 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">description</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-blue-600 transition-colors">Pantau e-Rekomendasi</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Cek status ajuan perangkat desa</p>
+                                                </div>
+                                            </a>
+                                            <a href="{{ route('desa.pjkades.index') }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50">
+                                                <div class="w-8 h-8 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">badge</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-emerald-600 transition-colors">Pantau SK Kades</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Cek status usulan SK Pj Kades</p>
+                                                </div>
+                                            </a>
+                                            <a href="{{ route('desa.ajuan-bpd.index') }}" class="group flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
+                                                <div class="w-8 h-8 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center flex-shrink-0 mr-3 group-hover:scale-110 transition-transform">
+                                                    <span class="material-symbols-outlined text-[16px]">groups</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs font-bold text-gray-900 group-hover:text-purple-600 transition-colors">Pantau Ajuan BPD</p>
+                                                    <p class="text-[10px] text-gray-500 mt-0.5">Cek status data BPD baru</p>
+                                                </div>
+                                            </a>
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+
                         </div>
                     </header>
                 </div>

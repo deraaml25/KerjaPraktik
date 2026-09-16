@@ -75,8 +75,8 @@
                     <div class="flex justify-between items-center mb-3">
                         <h3 class="text-md font-bold text-slate-900">Lampiran Dokumen</h3>
                         <a href="{{ asset('storage/' . $bimtekInformasi->file_lampiran) }}" target="_blank"
-                            class="inline-flex items-center px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded hover:bg-blue-700 transition-colors">
-                            <span class="material-symbols-outlined text-[18px] mr-2">download</span>
+                            class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                            <span class="material-symbols-outlined text-[18px]">download</span>
                             Unduh
                         </a>
                     </div>

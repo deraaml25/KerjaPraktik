@@ -140,12 +140,6 @@
                         <option value="{{ $alasan->id }}" {{ old('alasan_pemberhentian_id') == $alasan->id ? 'selected' : '' }}>{{ $alasan->nama }}</option>
                     @endforeach
                 </select>
-                <p class="text-xs text-muted mt-2"><svg class="w-4 h-4 inline-block mr-1 text-primary" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg> Checklist dokumen pemberhentian akan berbeda tergantung pada alasan yang dipilih (misal:
-                    syarat untuk meninggal dunia berbeda dengan mengundurkan diri).</p>
             </div>
 
             <!-- 3. Anggota BPD (Dinamis / Kolektif) -->
@@ -192,12 +186,6 @@
                     </template>
                 </div>
 
-                <p class="text-xs text-muted mt-3" x-show="showAlasan"><svg
-                        class="w-4 h-4 inline-block mr-1 text-primary" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg> Laporan Pemberhentian bersifat spesifik per individu. Formulir dikunci untuk 1 (satu) orang Anggota BPD.</p>
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-6 border-t border-border">

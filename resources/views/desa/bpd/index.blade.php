@@ -12,15 +12,13 @@
                         d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
             </div>
-            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama / jabatan..."
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama / jabatan"
                 class="w-full text-sm rounded bg-white border border-border shadow-sm pl-10 h-10 focus:border-primary focus:ring-1 focus:ring-primary transition-all">
         </form>
         <div class="flex items-center gap-2">
             <a href="{{ route('desa.bpd.create') }}"
-                class="inline-flex items-center px-4 h-10 bg-primary text-white text-sm font-bold rounded-btn hover:bg-primary-light hover:-translate-y-0.5 hover:shadow-lg transition-all active:scale-95 shadow-sm whitespace-nowrap">
-                <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-                </svg>
+                class="bg-[#0A1A3A] text-white px-4 h-10 rounded-lg text-sm font-semibold hover:bg-blue-900 transition-all hover:-translate-y-0.5 hover:shadow-lg active:scale-95 flex items-center gap-2 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[18px]">add</span>
                 Tambah BPD
             </a>
         </div>
@@ -118,7 +116,7 @@
                         </div>
                         
                         <div class="mt-6 flex justify-end">
-                            <button type="button" x-on:click="$dispatch('close')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-md text-sm font-medium hover:bg-gray-200">Tutup</button>
+                            <button type="button" x-on:click="$dispatch('close')" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-full text-sm font-medium hover:bg-gray-200">Tutup</button>
                         </div>
                     </div>
                 </x-modal>

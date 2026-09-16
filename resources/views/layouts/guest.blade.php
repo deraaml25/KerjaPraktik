@@ -10,16 +10,16 @@
     <body class="font-sans antialiased bg-background text-ink">
         <div class="min-h-screen flex">
             <!-- Left Panel: Illustration -->
-            <div class="hidden lg:flex lg:w-1/2 bg-primary relative overflow-hidden flex-col justify-between p-12">
+            <div class="hidden lg:flex lg:w-1/2 bg-[#0A1A3A] relative overflow-hidden flex-col justify-between p-12">
                 <!-- Background shapes -->
-                <div class="absolute top-0 left-0 w-72 h-72 bg-primary-light opacity-30 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-                <div class="absolute bottom-0 right-0 w-96 h-96 bg-primary-light opacity-20 rounded-full translate-x-1/3 translate-y-1/3"></div>
+                <div class="absolute top-0 left-0 w-72 h-72 bg-[#738FB9] opacity-30 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+                <div class="absolute bottom-0 right-0 w-96 h-96 bg-[#738FB9] opacity-20 rounded-full translate-x-1/3 translate-y-1/3"></div>
                 <div class="absolute top-1/2 left-1/2 w-48 h-48 bg-white opacity-5 rounded-full -translate-x-1/2 -translate-y-1/2"></div>
 
                 <!-- Logo -->
                 <div class="relative z-10">
                     <h1 class="text-3xl font-display font-bold text-white tracking-tight">
-                        SID<span class="text-primary-soft">mini</span>
+                        SiPerangkat
                     </h1>
                     <p class="text-primary-soft text-sm mt-1">Sistem Informasi Pelayanan Rekomendasi</p>
                 </div>
@@ -48,7 +48,7 @@
                             <p class="text-white text-sm font-medium">Tracking Milestone 9 Tahap & SLA</p>
                         </div>
                         <div class="bg-white/10 backdrop-blur-sm border border-white/20 rounded-xl px-4 py-3 flex items-center gap-3">
-                            <div class="w-8 h-8 bg-primary-light/50 rounded-lg flex items-center justify-center flex-shrink-0">
+                            <div class="w-8 h-8 bg-[#738FB9]/50 rounded-lg flex items-center justify-center flex-shrink-0">
                                 <svg class="w-4 h-4 text-blue-300" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"/></svg>
                             </div>
                             <p class="text-white text-sm font-medium">Arsip Dokumen Terpusat</p>
@@ -66,13 +66,13 @@
             <!-- Right Panel: Login Form -->
             <div class="w-full lg:w-1/2 flex items-center justify-center p-8 relative overflow-hidden">
                 <!-- Decorative blurred blobs for right panel background -->
-                <div class="absolute top-20 right-20 w-64 h-64 bg-primary/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+                <div class="absolute top-20 right-20 w-64 h-64 bg-[#0A1A3A]/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
                 <div class="absolute bottom-20 left-20 w-72 h-72 bg-white/60 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000"></div>
 
                 <div class="w-full max-w-md bg-white/40 backdrop-blur-2xl p-10 rounded-3xl shadow-[0_8px_40px_rgb(0,0,0,0.06)] border border-white/60 relative z-10 transition-all hover:shadow-[0_8px_50px_rgb(0,0,0,0.08)]">
                     <!-- Mobile logo -->
                     <div class="lg:hidden mb-8 text-center">
-                        <h1 class="text-3xl font-display font-bold text-primary drop-shadow-sm">SID<span class="text-ink">mini</span></h1>
+                        <h1 class="text-3xl font-display font-bold text-[#0A1A3A] drop-shadow-sm">SiPerangkat</h1>
                     </div>
 
                     <div class="mb-8 text-center">
@@ -82,9 +82,7 @@
 
                     {{ $slot }}
 
-                    <p class="mt-8 text-center text-xs text-muted/70 font-medium tracking-wide">
-                        &copy; {{ date('Y') }} Dinpermasdes — SiPerangkat v1.0
-                    </p>
+
                 </div>
             </div>
         </div>

@@ -16,7 +16,7 @@
         </nav>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         @forelse ($informasis as $info)
             <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition-all duration-300 hover:-translate-y-1 group">
                 @if($info->foto && is_array($info->foto) && count($info->foto) > 0)
@@ -31,23 +31,22 @@
                     </div>
                 @endif
 
-                <div class="p-5 flex-1 flex flex-col">
-                    <div class="flex items-center gap-2 mb-3">
-                        <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold
+                <div class="p-4 flex-1 flex flex-col">
+                    <div class="flex items-center gap-2 mb-2">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium
                             {{ $info->kategori === 'dokumentasi' ? 'bg-purple-100 text-purple-700' : ($info->kategori === 'pengumuman' ? 'bg-orange-100 text-orange-700' : 'bg-blue-100 text-blue-700') }}">
                             {{ ucfirst($info->kategori) }}
                         </span>
-                        <span class="text-xs text-slate-500 font-medium">{{ $info->published_at->format('d/m/y') }}</span>
                     </div>
 
-                    <h3 class="font-bold text-slate-900 text-lg leading-snug mb-3 flex-1">{{ $info->judul }}</h3>
-                    <p class="text-sm text-slate-600 line-clamp-2 mb-4">{{ strip_tags($info->konten) }}</p>
+                    <h3 class="font-bold text-slate-900 text-base leading-snug mb-2 flex-1">{{ $info->judul }}</h3>
+                    <p class="text-xs text-slate-500 font-medium mb-3">{{ $info->published_at->format('d/m/y') }}</p>
 
-                    <div class="border-t border-slate-100 pt-4 mt-auto">
+                    <div class="border-t border-slate-100 pt-3 mt-auto flex justify-between items-center">
+                        <span class="text-xs font-semibold text-slate-400">Detail Informasi</span>
                         <a href="{{ route('desa.bimtek-informasi.show', $info) }}"
-                            class="text-blue-600 text-sm font-semibold hover:text-blue-800 flex items-center gap-1 transition-all group-hover:translate-x-1">
-                            Baca Selengkapnya
-                            <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                            class="inline-flex items-center px-2 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 text-xs font-medium rounded border border-blue-200 transition-all hover:scale-105" title="Tinjau">
+                            <span class="material-symbols-outlined text-[16px]">visibility</span>
                         </a>
                     </div>
                 </div>

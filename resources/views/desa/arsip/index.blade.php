@@ -62,12 +62,8 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right">
                                 <a href="{{ asset('storage/' . $arsip->file_path) }}" target="_blank"
-                                    class="inline-flex items-center px-4 py-2 bg-success text-white text-sm font-medium rounded-btn hover:bg-green-600 transition-all shadow-sm">
-                                    <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                                    </svg>
-                                    Unduh PDF
+                                    class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                                    <span class="material-symbols-outlined text-[18px]">download</span> Unduh
                                 </a>
                             </td>
                         </tr>

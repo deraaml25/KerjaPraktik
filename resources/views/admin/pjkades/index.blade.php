@@ -40,7 +40,8 @@
                 <thead class="bg-gray-50">
                     <tr>
                         <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Kecamatan / Desa</th>
-                        <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Jenis Pemberhentian & Alasan</th>
+                        <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Jenis Pemberhentian</th>
+                        <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Metode</th>
                         <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Pengganti (Pj / Plt Kades)</th>
                         <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Verifikasi Berkas</th>
                         <th class="px-6 py-3 text-center text-xs font-bold text-ink uppercase tracking-wider">Status</th>
@@ -55,55 +56,75 @@
                                 <div class="text-xs text-blue-700 font-bold">Kec. {{ $pj->desa->kecamatan->nama_kecamatan ?? '-' }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
+                                @php
+                                    $alasanNama = $pj->alasan_nama ?? ($pj->alasanPemberhentian->nama ?? '-');
+                                    $isCuti = stripos($alasanNama, 'cuti') !== false;
+                                @endphp
                                 @if($pj->kategori === 'plt_kades')
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">
-                                        Pemberhentian Sementara / Cuti
-                                    </span>
+                                    @if($isCuti)
+                                        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold uppercase bg-green-100 text-green-800 border border-green-200" style="width: 230px;">
+                                            Cuti
+                                        </span>
+                                    @else
+                                        <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold uppercase bg-amber-100 text-amber-800 border border-amber-200" style="width: 230px;">
+                                            Pemberhentian Sementara
+                                        </span>
+                                    @endif
                                 @else
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-bold bg-indigo-100 text-indigo-800">
-                                        Pemberhentian
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-xs font-bold uppercase bg-red-100 text-red-800 border border-red-200" style="width: 230px;">
+                                        Pemberhentian Kades
                                     </span>
                                 @endif
-                                <div class="text-xs text-ink mt-1 font-medium"><strong>{{ $pj->alasan_nama ?? ($pj->alasanPemberhentian->nama ?? '-') }}</strong></div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-bold text-ink uppercase">
+                                {{ $pj->metode }}
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-left">
                                 @if($pj->kategori === 'plt_kades')
-                                    <div class="text-sm font-bold text-ink">{{ $pj->nama_plt ?? '-' }}</div>
-                                    <div class="text-xs text-indigo-700 font-medium">Plt Kades (Sekretaris Desa)</div>
+                                    <div class="text-sm font-bold text-ink mb-0.5">{{ $pj->nama_plt ?? '-' }}</div>
+                                    <div class="text-xs text-blue-700 font-medium">Plt Kades</div>
                                 @else
-                                    <div class="text-sm font-bold text-ink">{{ $pj->nama_pns ?? '-' }}</div>
-                                    <div class="text-xs text-indigo-700 font-medium">Pj Kades (PNS {{ $pj->pangkat ?? '' }})</div>
-                                    <div class="text-xs text-muted font-mono">NIP. {{ $pj->nip ?? '-' }}</div>
+                                    <div class="text-sm font-bold text-ink mb-0.5">{{ $pj->nama_pns ?? '-' }}</div>
+                                    <div class="text-xs text-blue-700 font-medium">Pj Kades</div>
+                                    <div class="text-xs text-muted font-mono mt-0.5">NIP. {{ $pj->nip ?? '-' }}</div>
                                 @endif
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
                                 @php
                                     $totalChecklist = $pj->checklists->count();
-                                    $uploadedChecklist = $pj->checklists->whereNotNull('file_path')->count();
                                     $approvedChecklist = $pj->checklists->where('status_verifikasi', 'valid')->count();
+                                    $percent = $totalChecklist > 0 ? round(($approvedChecklist / $totalChecklist) * 100) : 0;
                                 @endphp
-                                <div class="text-xs font-bold text-ink">{{ $approvedChecklist }}/{{ $totalChecklist }} Disetujui</div>
+                                <div class="flex flex-col gap-1 items-center justify-center">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-ink">{{ $approvedChecklist }}/{{ $totalChecklist }}</span>
+                                    </div>
+                                    <div class="text-xs text-muted">{{ $approvedChecklist }} disetujui</div>
+                                </div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
-                                @if($pj->status === 'submitted')
-                                    <span style="width: 130px;" class="inline-flex justify-center items-center px-3 py-1 rounded-full text-[11px] font-bold bg-yellow-100 text-yellow-800 tracking-wider">
-                                        PERLU VERIFIKASI
-                                    </span>
-                                @elseif($pj->status === 'direvisi')
-                                    <span style="width: 130px;" class="inline-flex justify-center items-center px-3 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 tracking-wider">
-                                        REVISI
-                                    </span>
-                                @elseif($pj->status === 'approved')
-                                    <span style="width: 130px;" class="inline-flex justify-center items-center px-3 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800 tracking-wider">
+                                @if($pj->status === 'approved')
+                                    <span class="inline-flex justify-center items-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-blue-100 text-blue-800" style="width: 160px;">
                                         SELESAI
                                     </span>
+                                @elseif($pj->status === 'diproses')
+                                    <span class="inline-flex justify-center items-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-green-100 text-green-800" style="width: 160px;">
+                                        SEDANG DIPROSES
+                                    </span>
+                                @elseif($pj->status === 'submitted')
+                                    <span class="inline-flex justify-center items-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-yellow-100 text-yellow-800" style="width: 160px;">
+                                        MENUNGGU VERIFIKASI
+                                    </span>
                                 @elseif($pj->status === 'rejected')
-                                    <span style="width: 130px;" class="inline-flex justify-center items-center px-3 py-1 rounded-full text-[11px] font-bold bg-red-100 text-red-800 tracking-wider">
+                                    <span class="inline-flex justify-center items-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 160px;">
                                         DITOLAK
                                     </span>
                                 @else
-                                    <span style="width: 130px;" class="inline-flex justify-center items-center px-3 py-1 rounded-full text-[11px] font-bold bg-green-100 text-green-800 tracking-wider">
-                                        DIPROSES
+                                    <span class="inline-flex justify-center items-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 160px;">
+                                        DRAFT
                                     </span>
                                 @endif
                             </td>

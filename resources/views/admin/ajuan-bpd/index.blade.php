@@ -9,7 +9,7 @@
                     <tr class="bg-slate-50 border-b border-border">
                         <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider">No Registrasi</th>
                         <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider">Desa</th>
-                        <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider">Jenis Ajuan</th>
+                        <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider text-center">Jenis Ajuan</th>
                         <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider">Metode</th>
                         <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider text-center">Tgl Diajukan</th>
                         <th class="py-3 px-4 text-xs font-bold text-ink uppercase tracking-wider">Status</th>
@@ -25,8 +25,8 @@
                             <td class="py-3 px-4">
                                 {{ $ajuan->desa->nama_desa ?? '-' }}
                             </td>
-                            <td class="py-3 px-4 text-sm">
-                                <span class="uppercase font-bold">{{ str_replace('_', ' ', $ajuan->jenis_ajuan) }}</span>
+                            <td class="py-3 px-4 text-sm text-center">
+                                <span class="capitalize font-bold">{{ str_replace('_', ' ', $ajuan->jenis_ajuan) }}</span>
                             </td>
                             <td class="py-3 px-4 text-sm">
                                 {{ ucfirst($ajuan->metode) }}
@@ -36,27 +36,27 @@
                             </td>
                             <td class="py-3 px-4 text-center">
                                 @if($ajuan->status === 'menunggu_verifikasi')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-yellow-100 text-yellow-800" style="width: 150px;">
-                                        Perlu Verifikasi
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-yellow-100 text-yellow-800" style="width: 160px;">
+                                        MENUNGGU VERIFIKASI
                                     </span>
                                 @elseif($ajuan->status === 'revisi')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 150px;">
-                                        Revisi
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 160px;">
+                                        REVISI
                                     </span>
                                 @elseif($ajuan->status === 'diproses')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-green-100 text-green-800" style="width: 150px;">
-                                        Diproses
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-green-100 text-green-800" style="width: 160px;">
+                                        SEDANG DIPROSES
                                     </span>
                                 @elseif($ajuan->status === 'selesai')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-green-100 text-green-800" style="width: 150px;">
-                                        Selesai
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-blue-100 text-blue-800" style="width: 160px;">
+                                        SELESAI
                                     </span>
                                 @elseif($ajuan->status === 'ditolak')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 150px;">
-                                        Ditolak
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-red-100 text-red-800" style="width: 160px;">
+                                        DITOLAK
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-gray-100 text-gray-800" style="width: 150px;">
+                                    <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-gray-100 text-gray-800" style="width: 160px;">
                                         {{ str_replace('_', ' ', $ajuan->status) }}
                                     </span>
                                 @endif

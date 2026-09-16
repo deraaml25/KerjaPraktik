@@ -56,7 +56,7 @@ class DashboardController extends Controller
         // Aktivitas Terkini (gabungan dari beberapa model yang sering diupdate)
         $aktivitas = collect();
 
-        $recentPjkades = PjKades::withoutGlobalScopes()->latest('updated_at')->take(3)->get()->map(function ($item) {
+        $recentPjkades = PjKades::withoutGlobalScopes()->latest('updated_at')->take(5)->get()->map(function ($item) {
             return (object) [
                 'icon' => 'person',
                 'title' => 'Usulan SK Kades',
@@ -66,7 +66,7 @@ class DashboardController extends Controller
             ];
         });
 
-        $recentAjuan = Ajuan::latest('updated_at')->take(3)->get()->map(function ($item) {
+        $recentAjuan = Ajuan::latest('updated_at')->take(5)->get()->map(function ($item) {
             return (object) [
                 'icon' => 'approval',
                 'title' => 'e-Rekomendasi',
@@ -76,7 +76,7 @@ class DashboardController extends Controller
             ];
         });
 
-        $recentRegulasi = Regulasi::latest('updated_at')->take(3)->get()->map(function ($item) {
+        $recentRegulasi = Regulasi::latest('updated_at')->take(5)->get()->map(function ($item) {
             return (object) [
                 'icon' => 'gavel',
                 'title' => 'Draft Regulasi',
@@ -86,7 +86,42 @@ class DashboardController extends Controller
             ];
         });
 
-        $aktivitas = $aktivitas->concat($recentPjkades)->concat($recentAjuan)->concat($recentRegulasi)
+        $recentAjuanBpd = AjuanBpd::latest('updated_at')->take(5)->get()->map(function ($item) {
+            return (object) [
+                'icon' => 'how_to_reg',
+                'title' => 'Ajuan BPD',
+                'status' => $item->status,
+                'admin' => $item->desa->nama_desa ?? 'Admin',
+                'date' => $item->updated_at,
+            ];
+        });
+
+        $recentPembinaan = PengajuanPembinaan::latest('updated_at')->take(5)->get()->map(function ($item) {
+            return (object) [
+                'icon' => 'school',
+                'title' => 'Pembinaan',
+                'status' => $item->status,
+                'admin' => $item->desa->nama_desa ?? 'Admin',
+                'date' => $item->updated_at,
+            ];
+        });
+
+        $recentP3d = RencanaP3d::latest('updated_at')->take(5)->get()->map(function ($item) {
+            return (object) [
+                'icon' => 'event_note',
+                'title' => 'Rencana P3D',
+                'status' => $item->status ?? 'draft',
+                'admin' => $item->desa->nama_desa ?? 'Admin',
+                'date' => $item->updated_at,
+            ];
+        });
+
+        $aktivitas = $aktivitas->concat($recentPjkades)
+            ->concat($recentAjuan)
+            ->concat($recentRegulasi)
+            ->concat($recentAjuanBpd)
+            ->concat($recentPembinaan)
+            ->concat($recentP3d)
             ->sortByDesc('date')
             ->take(5);
 

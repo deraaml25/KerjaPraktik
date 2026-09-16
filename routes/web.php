@@ -31,7 +31,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect('/login');
+    return view('welcome');
 });
 
 Route::get('/dashboard', function () {
@@ -137,6 +137,7 @@ Route::middleware(['auth', 'role:desa'])->prefix('desa')->name('desa.')->group(f
     Route::get('/regulasi/{regulasi}', [App\Http\Controllers\Desa\RegulasiController::class, 'show'])->name('regulasi.show');
     Route::post('/regulasi', [App\Http\Controllers\Desa\RegulasiController::class, 'store'])->name('regulasi.store');
     Route::post('/regulasi/{regulasi}/kirim-revisi', [App\Http\Controllers\Desa\RegulasiController::class, 'kirimRevisi'])->name('regulasi.kirim-revisi');
+    Route::post('/regulasi/{regulasi}/sahkan', [App\Http\Controllers\Desa\RegulasiController::class, 'sahkanAturan'])->name('regulasi.sahkan');
     Route::delete('/regulasi/{regulasi}', [App\Http\Controllers\Desa\RegulasiController::class, 'destroy'])->name('regulasi.destroy');
 
     // Modul 2: e-Bimtek (Desa) - Removed by request

@@ -86,8 +86,16 @@
                 <div class="text-xs border-t border-white/20 pt-2 flex flex-col gap-1">
                     <p><span class="text-primary-soft inline-block w-16">Layanan:</span>
                         Usulan SK Kades ({{ $pjkades->kategori === 'plt_kades' ? 'Plt / Pelaksana Tugas' : 'Pj / Penjabat' }})</p>
-                    <p><span class="text-primary-soft inline-block w-16">Alasan:</span>
-                        {{ $pjkades->alasan_nama ?? ($pjkades->alasanPemberhentian->nama ?? '-') }}</p>
+                    @php
+                        $alasanNama = $pjkades->alasan_nama ?? ($pjkades->alasanPemberhentian->nama ?? '-');
+                        $isCuti = stripos($alasanNama, 'cuti') !== false;
+                        $label = 'Alasan:';
+                        if($pjkades->kategori === 'plt_kades') {
+                            $label = $isCuti ? 'Alasan Cuti:' : 'Alasan Pemberhentian Sementara:';
+                        }
+                    @endphp
+                    <p><span class="text-primary-soft inline-block" style="width: 140px;">{{ $label }}</span>
+                        {{ $alasanNama }}</p>
 
                     <p class="text-primary-soft font-medium mt-1">Profil Calon:</p>
                     <div class="bg-black/10 rounded p-1.5 border border-white/5 text-[10px]">
@@ -176,7 +184,7 @@
                     @csrf
                     <label class="block text-sm font-display font-semibold text-ink mb-2">Catatan Admin</label>
                     
-                    <textarea name="catatan_admin" rows="3" placeholder="Tulis catatan jika ada berkas yang kurang/salah..." 
+                    <textarea name="catatan_admin" rows="3" placeholder="Tulis catatan jika ada berkas yang kurang/salah" 
                               class="w-full text-sm rounded-lg border-border focus:ring-primary focus:border-primary placeholder-gray-400">{{ old('catatan_admin', $pjkades->catatan_admin) }}</textarea>
                               
                     <div class="mt-3 text-right">

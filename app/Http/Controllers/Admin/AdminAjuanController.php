@@ -87,6 +87,8 @@ class AdminAjuanController extends Controller
         // Jika mengubah status menjadi ditolak (kurang/tidak sesuai), otomatis ubah status Ajuan
         if (in_array($request->status, ['kurang', 'tidak_sesuai']) && $ajuan->status !== 'direvisi') {
             $ajuan->update(['status' => 'direvisi']);
+        } elseif (in_array($request->status, ['valid', 'lengkap', 'terverifikasi']) && in_array($ajuan->status, ['submitted', 'direvisi'])) {
+            $ajuan->update(['status' => 'diproses']);
         }
 
         if ($request->wantsJson()) {
@@ -115,6 +117,10 @@ class AdminAjuanController extends Controller
         foreach ($ajuan->checklistAjuans as $checklist) {
             $status = isset($statuses[$checklist->id]) ? 'valid' : 'menunggu';
             $checklist->update(['status' => $status]);
+        }
+
+        if (in_array($ajuan->status, ['submitted', 'direvisi']) && count($statuses) > 0) {
+            $ajuan->update(['status' => 'diproses']);
         }
 
         return back()->with('success', 'Semua centang dokumen berhasil disimpan!');
@@ -154,9 +160,14 @@ class AdminAjuanController extends Controller
                 'updated_by' => auth()->id(),
             ]);
 
+        $status = $request->status_ajuan_baru ?? $ajuan->status;
+        if (!$request->filled('status_ajuan_baru') && in_array($ajuan->status, ['submitted', 'direvisi'])) {
+            $status = 'diproses';
+        }
+
         $ajuan->update([
             'posisi_surat' => $request->posisi_baru,
-            'status' => $request->status_ajuan_baru ?? $ajuan->status,
+            'status' => $status,
         ]);
 
         $tahapBaru = match ($request->posisi_baru) {

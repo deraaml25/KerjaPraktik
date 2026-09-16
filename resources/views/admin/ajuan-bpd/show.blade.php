@@ -163,7 +163,7 @@
                 </div>
                 <form action="{{ route('admin.ajuan-bpd.catatan', $ajuanBpd->id) }}" method="POST" class="p-5">
                     @csrf
-                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan perbaikan jika ada dokumen yang kurang lengkap...">{{ $ajuanBpd->catatan_admin }}</textarea>
+                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan perbaikan jika ada dokumen yang kurang lengkap">{{ $ajuanBpd->catatan_admin }}</textarea>
                     <div class="mt-3 text-right">
                         <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-light text-white text-xs font-medium rounded shadow-sm transition-colors">Kirim Catatan & Minta Revisi</button>
                     </div>

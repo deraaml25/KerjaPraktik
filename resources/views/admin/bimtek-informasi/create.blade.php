@@ -49,7 +49,7 @@
                     <label for="konten" class="block text-sm font-medium text-ink mb-1">Konten / Isi <span class="text-red-500">*</span></label>
                     <textarea name="konten" id="konten" rows="8"
                         class="w-full rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
-                        placeholder="Tulis isi berita, deskripsi kegiatan, atau informasi pembinaan secara lengkap...">{{ old('konten') }}</textarea>
+                        placeholder="Tulis isi berita, deskripsi kegiatan, atau informasi pembinaan secara lengkap">{{ old('konten') }}</textarea>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">

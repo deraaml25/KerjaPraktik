@@ -76,26 +76,39 @@ class AjuanBpdController extends Controller
         $request->validate([
             'tahapan' => 'required|string',
             'catatan' => 'nullable|string',
+            'status_baru' => 'nullable|string',
         ]);
+
+        $posisiBaru = $request->tahapan;
+        if ($request->tahapan === 'revisi') {
+            $posisiBaru = 'Dikembalikan untuk Revisi';
+        }
 
         MilestoneAjuanBpd::create([
             'ajuan_bpd_id' => $ajuanBpd->id,
-            'tahapan' => $request->tahapan,
+            'tahapan' => $posisiBaru,
             'status' => 'selesai',
             'tgl_selesai' => now(),
             'catatan' => $request->catatan,
         ]);
 
-        // If it's the final stage (e.g. SK Terbit)
-        if (str_contains(strtolower($request->tahapan), 'sk terbit') || str_contains(strtolower($request->tahapan), 'selesai')) {
-            $ajuanBpd->update(['status' => 'selesai', 'posisi_surat' => $request->tahapan]);
-        } else {
-            $ajuanBpd->update(['status' => 'diproses', 'posisi_surat' => $request->tahapan]);
+        // Determine status
+        $status = 'diproses';
+        if ($request->filled('status_baru')) {
+            $status = $request->status_baru;
+        } elseif (str_contains(strtolower($request->tahapan), 'sk terbit') || str_contains(strtolower($request->tahapan), 'selesai') || str_contains(strtolower($request->tahapan), 'sudah di desa')) {
+            $status = 'selesai';
+        } elseif (strtolower($request->tahapan) === 'revisi' || str_contains(strtolower($request->tahapan), 'dikembalikan')) {
+            $status = 'revisi';
         }
 
+        $posisiSurat = $request->tahapan === 'revisi' ? 'Pegawai' : $request->tahapan;
+
+        $ajuanBpd->update(['status' => $status, 'posisi_surat' => $posisiSurat]);
+
         return back()
-            ->with('success', "Ajuan berhasil diteruskan ke: {$request->tahapan}")
-            ->with('posisi_baru', $request->tahapan);
+            ->with('success', $request->tahapan === 'revisi' ? "Ajuan dikembalikan untuk revisi" : "Ajuan berhasil diteruskan ke: {$request->tahapan}")
+            ->with('posisi_baru', $request->tahapan === 'revisi' ? 'Pegawai' : $request->tahapan);
     }
 
     /**

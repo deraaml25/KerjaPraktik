@@ -118,12 +118,6 @@
                         <option value="{{ $alasan->id }}" {{ old('alasan_pemberhentian_id') == $alasan->id ? 'selected' : '' }}>{{ $alasan->nama }}</option>
                     @endforeach
                 </select>
-                <p class="text-xs text-muted mt-2"><svg class="w-4 h-4 inline-block mr-1 text-primary" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg> Checklist dokumen pemberhentian akan berbeda tergantung pada alasan yang dipilih (misal:
-                    syarat untuk meninggal dunia berbeda dengan purna tugas).</p>
             </div>
 
             <!-- 3. Perangkat Desa (Dinamis / Kolektif) -->
@@ -176,33 +170,11 @@
                         </div>
                     </template>
                 </div>
-
-                <p class="text-xs text-muted mt-3" x-show="showAlasan"><svg
-                        class="w-4 h-4 inline-block mr-1 text-primary" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg> Laporan Pemberhentian bersifat spesifik per individu. Formulir dikunci untuk 1 (satu) orang
-                    peserta.</p>
-                <p class="text-xs text-muted mt-3" x-show="!showAlasan"><svg
-                        class="w-4 h-4 inline-block mr-1 text-primary" fill="none" viewBox="0 0 24 24"
-                        stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg> Jika Anda tidak menemukan nama perangkat desa, pastikan data telah ditambahkan pada menu Data
-                    Kepala dan Perangkat Desa.</p>
             </div>
 
             <div class="flex items-center justify-end gap-3 pt-6 border-t border-border">
                 <a href="{{ route('desa.ajuan.index') }}"
                     class="px-5 py-2.5 text-sm font-medium text-ink bg-white border border-border rounded-btn hover:bg-gray-50 transition-colors shadow-sm">Batal</a>
-                <button type="submit" name="draft" value="1"
-                    :disabled="isSubmitting"
-                    :class="{'opacity-50 cursor-not-allowed': isSubmitting}"
-                    class="px-5 py-2.5 text-sm font-medium text-primary bg-primary-soft border border-primary-soft rounded-btn hover:bg-primary-light hover:text-white transition-colors shadow-sm">
-                    <span x-show="!isSubmitting">Simpan sebagai Draft</span>
-                    <span x-show="isSubmitting">Memproses...</span>
-                </button>
                 <button type="submit"
                     :disabled="isSubmitting"
                     :class="{'opacity-50 cursor-not-allowed': isSubmitting}"

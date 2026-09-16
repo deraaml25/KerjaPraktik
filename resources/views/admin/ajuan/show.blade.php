@@ -183,7 +183,7 @@
                 <form action="{{ route('admin.ajuan.update-catatan', $ajuan) }}" method="POST" class="p-5">
                     @csrf
                     <label class="block text-sm font-medium text-ink mb-2">Catatan Kelengkapan dari Admin untuk Desa</label>
-                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan lengkap atau tidaknya berkas keseluruhan di sini...">{{ $ajuan->catatan_admin }}</textarea>
+                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan lengkap atau tidaknya berkas keseluruhan di sini">{{ $ajuan->catatan_admin }}</textarea>
                     <div class="mt-3 text-right">
                         <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-light text-white text-xs font-medium rounded shadow-sm transition-colors">Simpan Catatan Admin</button>
                     </div>

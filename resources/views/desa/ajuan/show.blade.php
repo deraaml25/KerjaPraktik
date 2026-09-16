@@ -9,9 +9,8 @@
         @if($ajuan->status === 'selesai' && $ajuan->arsipRekom)
             <div class="flex flex-wrap items-center gap-2 justify-end">
                 <a href="{{ Storage::disk('public')->url($ajuan->arsipRekom->file_path) }}" target="_blank"
-                   class="inline-flex items-center px-4 py-2 bg-success text-white text-sm font-medium rounded-btn hover:bg-green-700 transition-colors shadow-sm">
-                    <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-                    Unduh Surat Rekomendasi
+                   class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                    <span class="material-symbols-outlined text-[18px]">download</span> Unduh
                 </a>
             </div>
         @endif
@@ -37,12 +36,13 @@
             {{-- Header Card --}}
             @php
                 $statusBadge = match($ajuan->status) {
-                    'submitted' => ['label' => 'Menunggu Verifikasi', 'css' => 'bg-blue-500 text-white'],
-                    'direvisi'  => ['label' => 'Perlu Perbaikan Dokumen', 'css' => 'bg-red-500 text-white'],
-                    'diproses'  => ['label' => 'Sedang Diproses', 'css' => 'bg-yellow-400 text-yellow-900'],
-                    'selesai'   => ['label' => 'Selesai - Rekomendasi Terbit', 'css' => 'bg-green-500 text-white'],
-                    'draft'     => ['label' => 'Draft', 'css' => 'bg-gray-400 text-white'],
-                    default     => ['label' => $ajuan->status, 'css' => 'bg-gray-400 text-white'],
+                    'submitted' => ['label' => 'MENUNGGU VERIFIKASI', 'css' => 'bg-yellow-100 text-yellow-800'],
+                    'direvisi'  => ['label' => 'REVISI', 'css' => 'bg-red-100 text-red-800'],
+                    'diproses'  => ['label' => 'SEDANG DIPROSES', 'css' => 'bg-green-100 text-green-800'],
+                    'selesai'   => ['label' => 'SELESAI', 'css' => 'bg-blue-100 text-blue-800'],
+                    'draft'     => ['label' => 'DRAFT', 'css' => 'bg-gray-100 text-gray-800'],
+                    'ditolak'   => ['label' => 'DITOLAK', 'css' => 'bg-red-100 text-red-800'],
+                    default     => ['label' => $ajuan->status, 'css' => 'bg-gray-100 text-gray-800'],
                 };
             @endphp
 
@@ -60,9 +60,11 @@
                             @endforeach
                         </div>
                     </div>
-                    <span class="px-3 py-1.5 rounded-full text-xs font-bold shadow-sm {{ $statusBadge['css'] }}">
-                        {{ $statusBadge['label'] }}
-                    </span>
+                    <div class="mt-1">
+                        <span class="px-3 py-1.5 rounded-full text-[11px] font-bold tracking-wider uppercase shadow-sm {{ $statusBadge['css'] }}">
+                            {{ $statusBadge['label'] }}
+                        </span>
+                    </div>
                 </div>
                 <div class="grid grid-cols-2 md:grid-cols-3 gap-3 bg-black/10 rounded-xl p-4 border border-white/10">
                     <div>
@@ -83,7 +85,10 @@
             </div>
 
             {{-- Dokumen Persyaratan --}}
-            <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden" x-data="{ isSubmitting: false }">
+            <div class="mt-6" x-data="{ isSubmitting: false }">
+                <form method="POST" action="{{ route('desa.ajuan.bulk-upload', $ajuan) }}" enctype="multipart/form-data" @submit="isSubmitting = true" class="space-y-5">
+                    @csrf
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
                     <div class="px-6 py-4 border-b border-border bg-gray-50 flex flex-wrap justify-between items-center gap-3">
                         <div>
                             <h3 class="text-base font-display font-semibold text-ink">Checklist Berkas Persyaratan ({{ $ajuan->checklistAjuans->count() }} item)</h3>
@@ -115,7 +120,7 @@
                                 <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3 lg:gap-4 flex-shrink-0">
                                     @if($ajuan->metode === 'online')
                                         @if($item->file_path)
-                                            <a href="{{ Storage::disk('public')->url($item->file_path) }}" target="_blank" class="flex items-center text-xs font-medium text-primary hover:text-primary-light transition-colors bg-primary-soft/10 px-3 py-1.5 rounded-full">
+                                            <a href="{{ Storage::disk('public')->url($item->file_path) }}" target="_blank" class="flex items-center text-xs font-medium text-primary hover:text-primary-light transition-colors bg-primary-soft/10 px-3 py-1.5 rounded-full-full">
                                                 Lihat File
                                             </a>
                                         @endif
@@ -149,47 +154,68 @@
                             <div class="py-12 text-center text-muted text-sm">Tidak ada checklist dokumen untuk ajuan ini.</div>
                         @endforelse
                     </div>
+                </div>
 
-                <form method="POST" action="{{ route('desa.ajuan.bulk-upload', $ajuan) }}" enctype="multipart/form-data" @submit="isSubmitting = true">
-                    @csrf
-                    @if($ajuan->metode === 'online')
-                        @if(auth()->user()->can('update', $ajuan))
-                        <div class="px-6 py-6 bg-white border-t border-border">
+                @if($ajuan->metode === 'online')
+                    @if(auth()->user()->can('update', $ajuan))
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-6 bg-white">
                             <label class="block text-sm font-medium text-ink mb-2">Unggah Keseluruhan Persyaratan (.ZIP / .RAR / .PDF)</label>
                             <input type="file" name="berkas_zip" accept=".zip,.rar,.pdf" 
                                 class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-light file:cursor-pointer cursor-pointer focus:outline-none border border-border rounded-md p-2">
                             @if($ajuan->berkas_zip)
-                                <div class="mt-3 text-sm text-success flex items-center">
-                                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-                                    Berkas telah diunggah. <a href="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" target="_blank" class="ml-2 underline text-primary">Unduh / Lihat</a>
+                                <div class="mt-4 bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                                    <div class="bg-white overflow-hidden">
+                                        <div class="px-6 py-4 bg-gray-50 border-b border-border flex items-center justify-between">
+                                            <div class="flex items-center text-base font-semibold text-ink">
+                                                Berkas Keseluruhan Persyaratan
+                                            </div>
+                                            <a href="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                                                <span class="material-symbols-outlined text-[18px]">download</span> Unduh
+                                            </a>
+                                        </div>
+                                        <div style="height: calc(100vh - 200px); min-height: 600px;" class="w-full bg-gray-200 p-2">
+                                            <iframe src="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" class="w-full h-full rounded shadow-sm border border-gray-300" frameborder="0"></iframe>
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
                         </div>
-                        @else
-                            @if($ajuan->berkas_zip)
-                            <div class="px-6 py-5 bg-gray-50 border-t border-border flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div class="flex items-center text-sm font-medium text-ink">
-                                    <span class="material-symbols-outlined text-[20px] text-primary mr-2">folder_zip</span>
-                                    Berkas Keseluruhan Persyaratan (ZIP/PDF)
+                    </div>
+                    @else
+                        @if($ajuan->berkas_zip)
+                        <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                                <div class="bg-white overflow-hidden">
+                                    <div class="px-6 py-4 bg-gray-50 border-b border-border flex items-center justify-between">
+                                        <div class="flex items-center text-base font-semibold text-ink">
+                                            Berkas Keseluruhan Persyaratan
+                                        </div>
+                                        <a href="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-[#8db4e2] hover:bg-[#72a0d4] text-white text-sm font-semibold rounded-lg transition-colors shadow-sm">
+                                            <span class="material-symbols-outlined text-[18px]">download</span> Unduh
+                                        </a>
+                                    </div>
+                                    <div style="height: calc(100vh - 200px); min-height: 600px;" class="w-full bg-gray-200 p-2">
+                                        <iframe src="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" class="w-full h-full rounded shadow-sm border border-gray-300" frameborder="0"></iframe>
+                                    </div>
                                 </div>
-                                <a href="{{ Storage::disk('public')->url($ajuan->berkas_zip) }}" target="_blank" class="inline-flex items-center text-sm text-primary hover:text-primary-light font-medium bg-primary-soft/10 px-4 py-2 rounded-lg transition-colors">
-                                    Unduh / Lihat Berkas
-                                </a>
                             </div>
                             @endif
                         @endif
                     @endif
 
                     @if($ajuan->catatan_admin)
-                    <div class="px-6 py-5 bg-yellow-50 border-t border-yellow-200 text-yellow-900 text-sm">
-                        <strong class="block mb-1 font-bold">Catatan dari Admin:</strong>
-                        <p class="whitespace-pre-line">{{ $ajuan->catatan_admin }}</p>
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-5 bg-yellow-50 text-yellow-900 text-sm">
+                            <strong class="block mb-1 font-bold">Catatan dari Admin:</strong>
+                            <p class="whitespace-pre-line">{{ $ajuan->catatan_admin }}</p>
+                        </div>
                     </div>
                     @endif
 
                     @can('update', $ajuan)
-                    <div class="px-6 py-5 bg-gray-50 border-t border-border flex flex-wrap items-center justify-end gap-3">
-                        <input type="hidden" name="submit_ajuan" id="is_submit_hidden" value="0">
+                    <div class="bg-surface rounded-card border border-border shadow-sm overflow-hidden">
+                        <div class="px-6 py-5 bg-gray-50 flex flex-wrap items-center justify-end gap-3">
+                            <input type="hidden" name="submit_ajuan" id="is_submit_hidden" value="0">
                         <button type="submit" 
                                 onclick="document.getElementById('is_submit_hidden').value='0'"
                                 :disabled="isSubmitting"
@@ -210,6 +236,7 @@
                             <span x-show="!isSubmitting">Kirim Pengajuan (Submit)</span>
                             <span x-show="isSubmitting">Mengunggah...</span>
                         </button>
+                    </div>
                     </div>
                     @endcan
                 </form>

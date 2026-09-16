@@ -1,5 +1,11 @@
 <x-app-layout>
     @section('title', 'Buat Usulan Pemberhentian & SK Kades')
+    <div class="mb-6">
+        <a href="{{ route('desa.pjkades.index') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm group">
+            <svg class="w-4 h-4 mr-2 text-slate-500 group-hover:text-slate-700 group-hover:-translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Kembali ke Daftar
+        </a>
+    </div>
 
     <div class="max-w-4xl mx-auto bg-white rounded-card shadow-sm border border-border p-8 mb-8" x-data="{
         kategori: 'pj_kades',
@@ -56,16 +62,16 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {{-- Opsi A: Pemberhentian Definitif (Pj Kades) --}}
                     <label class="relative flex flex-col p-4 rounded-xl border-2 cursor-pointer transition-all"
-                        :class="kategori === 'pj_kades' ? 'border-primary bg-primary/5 shadow-sm' : 'border-border hover:border-gray-300'">
+                        :class="kategori === 'pj_kades' ? 'border-red-500 bg-red-50/50 shadow-sm' : 'border-border hover:border-gray-300'">
                         <div class="flex items-center justify-between mb-2">
                             <span class="text-sm font-bold text-ink flex items-center gap-2">
                                 Pemberhentian Kades
                             </span>
-                            <input type="radio" name="kategori" value="pj_kades" x-model="kategori" class="text-primary focus:ring-primary">
+                            <input type="radio" name="kategori" value="pj_kades" x-model="kategori" class="text-red-600 focus:ring-red-500">
                         </div>
 
                         <div class="mt-auto pt-2 border-t border-gray-200/60">
-                            <span class="text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded leading-tight inline-block">
+                            <span class="text-[11px] font-bold text-red-800 bg-red-100 px-2 py-0.5 rounded leading-tight inline-block">
                                 Pengganti: Penjabat (Pj) Kades — ASN
                             </span>
                         </div>
@@ -119,7 +125,6 @@
                                 <option value="{{ $alasan->id }}">{{ $alasan->nama }}</option>
                             @endforeach
                         </select>
-                        <p class="text-xs text-muted mt-2">Daftar checklist berkas otomatis mencakup: <strong>Dokumen Pemberhentian Kades (sesuai alasan) + 14 Dokumen Persyaratan Pj Kades ASN</strong>.</p>
                     </div>
                 </template>
 
@@ -131,7 +136,6 @@
                                 <option value="{{ $alasan->id }}">{{ $alasan->nama }}</option>
                             @endforeach
                         </select>
-                        <p class="text-xs text-muted mt-2">Daftar checklist berkas otomatis mencakup: <strong>Dokumen Pemberhentian Sementara + 6 Dokumen Pendukung Plt Sekdes</strong>.</p>
                     </div>
                 </template>
                 
@@ -146,7 +150,6 @@
                                 <option value="{{ $alasan->id }}">{{ $alasan->nama }}</option>
                             @endforeach
                         </select>
-                        <p class="text-xs text-muted mt-2">Daftar checklist berkas otomatis mencakup: <strong>Dokumen Cuti (seperti surat keterangan) + 6 Dokumen Pendukung Plt Sekdes</strong>.</p>
                         
                         <template x-if="alasanCutiId == '{{ $idAlasanPenting }}'">
                             <div class="mt-4">
@@ -217,7 +220,7 @@
                     class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-ink font-medium rounded-btn transition-colors text-sm">Batal</a>
                 <button type="submit"
                     class="px-5 py-2.5 bg-primary text-white font-semibold rounded-btn hover:bg-primary-light transition-colors shadow-sm text-sm">
-                    Buat Draft Usulan & Generate Checklist
+                    Buat Ajuan & Lanjut Upload
                 </button>
             </div>
         </form>

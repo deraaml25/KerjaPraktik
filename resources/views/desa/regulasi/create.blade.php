@@ -1,10 +1,17 @@
 <x-app-layout>
     @section('title', 'Ajukan Regulasi Baru')
+    <div class="mb-6">
+        <a href="{{ route('desa.regulasi.index') }}"
+            class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm group">
+            <svg class="w-4 h-4 mr-2 text-slate-500 group-hover:text-slate-700 group-hover:-translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+            </svg>
+            Kembali ke Daftar Regulasi
+        </a>
+    </div>
 
-    <div class="max-w-3xl mx-auto bg-white rounded-card shadow-sm border border-border p-8 mb-8">
-        <h2 class="text-xl font-display font-bold text-ink mb-2">Ajukan Regulasi Baru</h2>
-        <p class="text-muted text-sm mb-6">Ajukan draf atau rancangan perdes, perkades, atau SK kades untuk dievaluasi
-            oleh Dinpermasdes.</p>
+    <div class="bg-surface rounded-card shadow-sm border border-border p-8 max-w-3xl mx-auto mb-8">
+        <h2 class="text-2xl font-display font-bold text-ink mb-6">Ajukan Regulasi Baru</h2>
 
         @if($errors->any())
             <div class="mb-5 p-4 rounded-card bg-red-50 border border-red-200 text-red-800 flex items-start gap-3">
@@ -49,7 +56,7 @@
                 <label for="deskripsi" class="block text-sm font-medium text-ink mb-1">Keterangan / Deskripsi Singkat</label>
                 <textarea name="deskripsi" id="deskripsi" rows="4"
                     class="w-full rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
-                    placeholder="Jelaskan secara singkat materi pokok regulasi ini...">{{ old('deskripsi') }}</textarea>
+                    placeholder="Jelaskan secara singkat materi pokok regulasi ini">{{ old('deskripsi') }}</textarea>
             </div>
 
             <div class="flex items-center justify-end gap-3 border-t border-border pt-6">

@@ -1,10 +1,16 @@
 <x-app-layout>
     @section('title', 'Ubah Rencana P3D')
 
+    <div class="mb-6">
+        <a href="{{ route('desa.rencana-p3d.index') }}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-xl hover:bg-slate-50 hover:text-slate-900 transition-all shadow-sm group">
+            <svg class="w-4 h-4 mr-2 text-slate-500 group-hover:text-slate-700 group-hover:-translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            Kembali ke Daftar
+        </a>
+    </div>
+
     <div class="max-w-4xl mx-auto bg-white rounded-card shadow-sm border border-border p-8 mb-8">
         <div class="mb-6 border-b border-border pb-4">
             <h2 class="text-xl font-display font-bold text-ink">Ubah Data Rencana P3D</h2>
-            <p class="text-muted text-sm mt-1">Ubah atau perbarui data formasi jabatan perangkat desa yang kosong beserta rencana pelaksanaan dan anggarannya.</p>
         </div>
 
         @if ($errors->any())
@@ -46,7 +52,6 @@
                         value="{{ old('jumlah_formasi_kosong', $rencana->jumlah_formasi_kosong) }}"
                         class="w-full text-sm rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
                         placeholder="Contoh: 2">
-                    <p class="text-xs text-muted mt-1">Masukkan jumlah jabatan perangkat desa yang saat ini kosong.</p>
                 </div>
 
                 {{-- Rencana Pelaksanaan P3D --}}
@@ -65,7 +70,6 @@
                                 class="w-full text-sm rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm">
                         </div>
                     </div>
-                    <p class="text-xs text-muted mt-1">Pilih perkiraan range tanggal pelaksanaan penjaringan dan penyaringan.</p>
                 </div>
             </div>
 
@@ -76,7 +80,6 @@
                     value="{{ old('jabatan_kosong', $rencana->jabatan_kosong) }}"
                     class="w-full text-sm rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
                     placeholder="Contoh: Kasi Pemerintahan, Kaur TU & Umum">
-                <p class="text-xs text-muted mt-1">Sebutkan nama-nama formasi jabatan yang kosong, pisahkan dengan koma jika lebih dari satu.</p>
             </div>
 
             {{-- Rencana Anggaran --}}
@@ -94,7 +97,6 @@
                         placeholder="0">
                 </div>
                 <p class="text-xs text-primary font-bold mt-1.5" x-text="formatRupiah(val)"></p>
-                <p class="text-xs text-muted mt-1">Masukkan estimasi rencana biaya anggaran pelaksanaan P3D.</p>
             </div>
 
             {{-- Keterangan / Kondisi --}}
@@ -102,8 +104,7 @@
                 <label for="keterangan" class="block text-sm font-bold text-ink mb-2">Keterangan / Kondisi</label>
                 <textarea name="keterangan" id="keterangan" rows="4"
                     class="w-full text-sm rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
-                    placeholder="Tuliskan keterangan mengenai kondisi kekosongan jabatan atau detail rencana lainnya...">{{ old('keterangan', $rencana->keterangan) }}</textarea>
-                <p class="text-xs text-muted mt-1">Catatan tambahan opsional untuk menjelaskan kondisi terkini di desa.</p>
+                    placeholder="Tuliskan keterangan mengenai kondisi kekosongan jabatan atau detail rencana lainnya">{{ old('keterangan', $rencana->keterangan) }}</textarea>
             </div>
 
             {{-- Status --}}
@@ -111,10 +112,7 @@
 
             {{-- Buttons --}}
             <div class="flex items-center justify-end gap-3 pt-4 border-t border-border">
-                <a href="{{ route('desa.rencana-p3d.index') }}"
-                    class="inline-flex items-center px-4 py-2 border border-border text-sm font-medium rounded-btn text-ink bg-white hover:bg-gray-50 focus:outline-none transition-colors">
-                    Batal
-                </a>
+
                 <button type="submit"
                     class="inline-flex items-center px-4 py-2 bg-primary text-white font-medium rounded-btn hover:bg-primary-light transition-colors shadow-sm text-sm">
                     Simpan Perubahan

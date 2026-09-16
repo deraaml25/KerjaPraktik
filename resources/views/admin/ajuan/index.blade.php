@@ -26,6 +26,7 @@
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">No. Registrasi</th>
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Desa & Pemohon</th>
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Layanan</th>
+                        <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Kelengkapan Dokumen</th>
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Posisi Surat</th>
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Status & SLA</th>
                         <th class="px-6 py-4 text-center text-xs font-bold text-ink uppercase tracking-wider">Aksi</th>
@@ -54,20 +55,36 @@
                                 <div class="text-xs text-muted mt-1 uppercase font-bold">{{ $ajuan->metode }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
+                                @php
+                                    $totalChecklist = $ajuan->checklistAjuans->count();
+                                    $approvedChecklist = $ajuan->checklistAjuans->whereIn('status', ['lengkap', 'valid', 'terverifikasi'])->count();
+                                    $percent = $totalChecklist > 0 ? round(($approvedChecklist / $totalChecklist) * 100) : 0;
+                                @endphp
+                                <div class="flex flex-col gap-1 items-center justify-center">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-24 bg-gray-200 rounded-full h-2.5 overflow-hidden">
+                                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
+                                        </div>
+                                        <span class="text-xs font-bold text-ink">{{ $approvedChecklist }}/{{ $totalChecklist }}</span>
+                                    </div>
+                                    <div class="text-xs text-muted">{{ $approvedChecklist }} disetujui</div>
+                                </div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-center">
                                 <span class="text-sm font-medium text-ink">{{ $ajuan->posisi_surat ?? 'Pegawai' }}</span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
                                 @php
                                     $statusBadge = match($ajuan->status) {
-                                        'submitted' => ['label' => 'Menunggu Verifikasi', 'css' => 'bg-yellow-100 text-yellow-800'],
-                                        'direvisi'  => ['label' => 'Perlu Perbaikan', 'css' => 'bg-red-100 text-red-800'],
-                                        'diproses'  => ['label' => 'Dalam Proses', 'css' => 'bg-green-100 text-green-800'],
-                                        'selesai'   => ['label' => 'Selesai', 'css' => 'bg-emerald-100 text-emerald-800'],
-                                        'ditolak'   => ['label' => 'Ditolak', 'css' => 'bg-gray-200 text-gray-800'],
+                                        'submitted' => ['label' => 'MENUNGGU VERIFIKASI', 'css' => 'bg-yellow-100 text-yellow-800'],
+                                        'direvisi'  => ['label' => 'REVISI', 'css' => 'bg-red-100 text-red-800'],
+                                        'diproses'  => ['label' => 'SEDANG DIPROSES', 'css' => 'bg-green-100 text-green-800'],
+                                        'selesai'   => ['label' => 'SELESAI', 'css' => 'bg-blue-100 text-blue-800'],
+                                        'ditolak'   => ['label' => 'DITOLAK', 'css' => 'bg-red-100 text-red-800'],
                                         default     => ['label' => $ajuan->status, 'css' => 'bg-gray-100 text-gray-800'],
                                     };
                                 @endphp
-                                <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1 {{ $statusBadge['css'] }}" style="width: 150px;">
+                                <span class="inline-flex items-center justify-center px-3 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider mb-1 {{ $statusBadge['css'] }}" style="width: 160px;">
                                     {{ $statusBadge['label'] }}
                                 </span>
                                 @if($ajuan->tgl_sla_batas)
@@ -96,7 +113,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-6 py-10 text-center text-muted">
+                            <td colspan="7" class="px-6 py-12 text-center text-muted">
                                 Tidak ada pengajuan e-rekomendasi yang berjalan saat ini.
                             </td>
                         </tr>

@@ -80,7 +80,7 @@
                 <label for="search" class="block text-xs font-bold text-ink mb-2">Cari Nama Desa</label>
                 <input type="text" name="search" id="search" value="{{ request('search') }}"
                     class="w-full text-sm rounded-md border-border text-ink bg-white focus:border-primary focus:ring-primary shadow-sm"
-                    placeholder="Masukkan nama desa...">
+                    placeholder="Masukkan nama desa">
             </div>
 
             {{-- Action Buttons --}}
@@ -150,15 +150,15 @@
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap">
                                 @if($item->status === 'disetujui')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-100 text-blue-800" style="width: 180px;">
                                         Disetujui Admin
                                     </span>
                                 @elseif($item->status === 'dikirim')
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
-                                        Dikirim / Proses
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-green-100 text-green-800" style="width: 180px;">
+                                        Diproses
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-100 text-red-800" style="width: 180px;">
                                         Draft
                                     </span>
                                 @endif

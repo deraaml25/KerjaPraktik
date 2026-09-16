@@ -14,11 +14,21 @@ class BpdController extends Controller
 
         if ($request->filled('search')) {
             $search = $request->search;
-            $query->where('nama', 'like', "%{$search}%")
-                ->orWhere('jabatan', 'like', "%{$search}%")
-                ->orWhereHas('desa', function ($q) use ($search) {
-                    $q->where('nama_desa', 'like', "%{$search}%");
-                });
+            $query->where(function($q) use ($search) {
+                $q->where('nama', 'like', "%{$search}%")
+                  ->orWhere('jabatan', 'like', "%{$search}%")
+                  ->orWhereHas('desa', function ($q2) use ($search) {
+                      $q2->where('nama_desa', 'like', "%{$search}%");
+                  });
+            });
+        }
+
+        if ($request->filled('status')) {
+            if ($request->status === 'aktif') {
+                $query->where('status_aktif', true);
+            } elseif ($request->status === 'nonaktif') {
+                $query->where('status_aktif', false);
+            }
         }
 
         $bpd = $query->orderBy('desa_id')

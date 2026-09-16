@@ -139,10 +139,11 @@ class AjuanBpdController extends Controller
         $isSubmit = $request->input('submit_ajuan') == '1';
 
         $request->validate([
-            'berkas_zip' => 'nullable|file|mimes:zip,rar,pdf|max:51200', // 50MB max
+            'berkas_zip' => 'nullable',
+            'berkas_zip.*' => 'nullable|file|mimes:zip,rar,pdf,jpg,jpeg,png|max:51200', // 50MB max per file
         ], [
-            'berkas_zip.mimes' => 'File keseluruhan harus berupa ZIP, RAR, atau PDF.',
-            'berkas_zip.max' => 'Ukuran file maksimal 50MB.',
+            'berkas_zip.*.mimes' => 'File harus berupa ZIP, RAR, PDF, JPG, atau PNG.',
+            'berkas_zip.*.max' => 'Ukuran file maksimal 50MB.',
         ]);
 
         if (! in_array($ajuanBpd->status, ['draft', 'revisi'])) {
@@ -150,20 +151,45 @@ class AjuanBpdController extends Controller
         }
 
         if ($request->hasFile('berkas_zip')) {
-            $file = $request->file('berkas_zip');
+            $files = $request->file('berkas_zip');
             $safeNoReg = str_replace('/', '-', $ajuanBpd->no_registrasi ?? ('BPD-'.time()));
-            $filename = $safeNoReg.'_berkas_persyaratan.'.$file->extension();
+
+            if (is_array($files)) {
+                if (count($files) === 1) {
+                    $file = $files[0];
+                    $filename = $safeNoReg.'_berkas_persyaratan.'.$file->extension();
+                    $path = $file->storeAs('uploads/bpd/'.$safeNoReg, $filename, 'public');
+                } else {
+                    $zip = new \ZipArchive();
+                    $zipFileName = $safeNoReg.'_berkas_persyaratan_'.time().'.zip';
+                    $zipPath = storage_path('app/public/uploads/bpd/'.$safeNoReg.'/'.$zipFileName);
+                    if (!file_exists(dirname($zipPath))) {
+                        mkdir(dirname($zipPath), 0755, true);
+                    }
+                    if ($zip->open($zipPath, \ZipArchive::CREATE | \ZipArchive::OVERWRITE) === TRUE) {
+                        foreach ($files as $file) {
+                            $zip->addFile($file->getRealPath(), $file->getClientOriginalName());
+                        }
+                        $zip->close();
+                    }
+                    $path = 'uploads/bpd/'.$safeNoReg.'/'.$zipFileName;
+                }
+            } else {
+                $file = $files;
+                $filename = $safeNoReg.'_berkas_persyaratan.'.$file->extension();
+                $path = $file->storeAs('uploads/bpd/'.$safeNoReg, $filename, 'public');
+            }
 
             if ($ajuanBpd->berkas_zip && Storage::disk('public')->exists($ajuanBpd->berkas_zip)) {
                 Storage::disk('public')->delete($ajuanBpd->berkas_zip);
             }
 
-            $path = $file->storeAs('uploads/bpd/'.$safeNoReg, $filename, 'public');
-
             $ajuanBpd->update([
                 'berkas_zip' => $path,
             ]);
         }
+
+
 
         if ($isSubmit) {
             $ajuanBpd->update(['status' => 'menunggu_verifikasi']);
