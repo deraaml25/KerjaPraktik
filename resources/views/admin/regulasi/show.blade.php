@@ -121,7 +121,7 @@
                     </div>
                 </div>
                 <div class="text-xs border-t border-white/20 pt-2 flex flex-col gap-1.5">
-                    <p><span class="text-white inline-block w-20">Layanan:</span> <span class="font-medium">Evaluasi Hukum ({{ ucfirst($regulasi->tipe) }})</span></p>
+                    <p><span class="text-white inline-block w-20">Layanan:</span> <span class="font-medium">Evaluasi Hukum ({{ $regulasi->tipe_label }})</span></p>
                     <p><span class="text-white inline-block w-20">Tanggal:</span> <span class="font-medium">{{ $regulasi->tgl_diajukan ? $regulasi->tgl_diajukan->format('d/m/y') : '-' }}</span></p>
                 </div>
             </div>

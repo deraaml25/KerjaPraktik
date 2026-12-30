@@ -74,11 +74,11 @@
                                 </div>
                                 <div class="text-xs text-blue-700 font-medium">{{ $ajuan->pesertas->first() ? $ajuan->pesertas->first()->perangkatDesa->jabatan : '-' }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <div class="flex flex-col gap-1">
+                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                                <div class="inline-flex flex-col gap-1 items-start justify-center">
                                     <div class="flex items-center gap-2">
                                         <div class="w-24 bg-gray-200 rounded-full h-2.5 overflow-hidden">
-                                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
+                                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
                                         </div>
                                         <span class="text-xs font-bold text-ink">{{ $approvedChecklist }}/{{ $totalChecklist }}</span>
                                     </div>

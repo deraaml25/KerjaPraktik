@@ -132,7 +132,7 @@ class AdminAjuanController extends Controller
     public function updateDisposisi(Request $request, Ajuan $ajuan)
     {
         $request->validate([
-            'posisi_baru' => 'required|string',
+            'posisi_baru'       => 'required|string',
             'status_ajuan_baru' => 'nullable|in:submitted,direvisi,diproses,selesai,ditolak',
             'catatan_milestone' => 'nullable|string',
         ]);
@@ -189,7 +189,9 @@ class AdminAjuanController extends Controller
             'tahap' => $tahapBaru,
             'tgl_mulai' => now(),
             'tgl_selesai' => $tahapBaru == 10 ? now() : null,
-            'catatan' => $request->status_ajuan_baru === 'direvisi' ? 'Menunggu revisi dari desa.' : 'Menunggu pengecekan.',
+            'catatan' => $request->filled('catatan_milestone')
+                ? $request->catatan_milestone
+                : ($request->status_ajuan_baru === 'direvisi' ? 'Menunggu revisi dari desa.' : 'Menunggu pengecekan.'),
             'updated_by' => auth()->id(),
         ]);
 

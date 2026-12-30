@@ -60,10 +60,10 @@
                                     $approvedChecklist = $ajuan->checklistAjuans->whereIn('status', ['lengkap', 'valid', 'terverifikasi'])->count();
                                     $percent = $totalChecklist > 0 ? round(($approvedChecklist / $totalChecklist) * 100) : 0;
                                 @endphp
-                                <div class="flex flex-col gap-1 items-center justify-center">
+                                <div class="inline-flex flex-col gap-1 items-start justify-center">
                                     <div class="flex items-center gap-2">
                                         <div class="w-24 bg-gray-200 rounded-full h-2.5 overflow-hidden">
-                                            <div class="bg-blue-500 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
+                                            <div class="bg-blue-600 h-2.5 rounded-full" style="width: {{ $percent }}%"></div>
                                         </div>
                                         <span class="text-xs font-bold text-ink">{{ $approvedChecklist }}/{{ $totalChecklist }}</span>
                                     </div>

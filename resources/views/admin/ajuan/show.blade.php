@@ -11,28 +11,13 @@
         </a>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @if(session('success'))
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const posisi = '{{ session("posisi_baru") }}';
                 const isRevisi = posisi === 'Pegawai';
-
-                const milestoneIcon = {
-                    'Pegawai': '↩',
-                    'Verifikasi & Validasi Petugas': '🔍',
-                    'Penyusunan Draft Rekomendasi': '📝',
-                    'Verifikasi & Validasi Kabid PDPD': '📋',
-                    'Verifikasi & Validasi Sekretaris Dinas': '📋',
-                    'Verifikasi & Validasi Kepala Dinas': '📋',
-                    'Verifikasi & Validasi Kepala Bagian Hukum': '⚖️',
-                    'Verifikasi & Validasi Asisten Pemerintahan & Kesra': '📋',
-                    'Verifikasi & Validasi Sekda': '📋',
-                    'Tanda Tangan Bupati': '✍️',
-                    'Penomoran TU Umum Setda': '🔢',
-                    'Sudah di Dinpermasdes': '🏛️',
-                    'Selesai (Surat Terbit)': '🎉',
-                };
 
                 Swal.fire({
                     icon: isRevisi ? 'warning' : 'success',
@@ -183,7 +168,7 @@
                 <form action="{{ route('admin.ajuan.update-catatan', $ajuan) }}" method="POST" class="p-5">
                     @csrf
                     <label class="block text-sm font-medium text-ink mb-2">Catatan Kelengkapan dari Admin untuk Desa</label>
-                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan lengkap atau tidaknya berkas keseluruhan di sini">{{ $ajuan->catatan_admin }}</textarea>
+                    <textarea id="catatan_admin_field" name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan lengkap atau tidaknya berkas keseluruhan di sini">{{ $ajuan->catatan_admin }}</textarea>
                     <div class="mt-3 text-right">
                         <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-light text-white text-xs font-medium rounded shadow-sm transition-colors">Simpan Catatan Admin</button>
                     </div>
@@ -228,11 +213,11 @@
                         </form>
                         @endif
 
-                        <form action="{{ route('admin.ajuan.disposisi', $ajuan) }}" method="POST">
+                        <form action="{{ route('admin.ajuan.disposisi', $ajuan) }}" method="POST" id="form-revisi">
                             @csrf
                             <input type="hidden" name="posisi_baru" value="Pegawai">
                             <input type="hidden" name="status_ajuan_baru" value="direvisi">
-                            <button type="submit"
+                            <button type="button" onclick="konfirmasiRevisi()"
                                 class="w-full py-2 px-3 bg-white border border-red-300 text-red-600 rounded text-xs font-medium hover:bg-red-50 transition-colors flex items-center justify-center shadow-sm" title="Kembalikan ke Front Office (Butuh Revisi)">
                                 Revisi
                             </button>
@@ -246,8 +231,45 @@
         </div>
     </div>
 
+
     @push('scripts')
         <script>
+            function konfirmasiRevisi() {
+                const catatan = document.getElementById('catatan_admin_field').value.trim();
+                if (!catatan) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Catatan belum diisi!',
+                        text: 'Isi "Catatan Kelengkapan dari Admin" dulu sebelum revisi.',
+                        toast: true,
+                        position: 'top',
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true,
+                    });
+                    document.getElementById('catatan_admin_field').focus();
+                    document.getElementById('catatan_admin_field').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Kembalikan untuk Revisi?',
+                    text: 'Ajuan akan dikembalikan ke Front Office.',
+                    toast: true,
+                    position: 'top',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya',
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: '#dc2626',
+                    timer: 8000,
+                    timerProgressBar: true,
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('form-revisi').submit();
+                    }
+                });
+            }
+
             function toggleCatatan(radio, id) {
                 const box = document.getElementById('catatan-box-' + id);
                 if (radio.value === 'kurang') {

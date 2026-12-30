@@ -13,7 +13,7 @@
     <div class="grid gap-4 mb-6" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
         <!-- Card 1: Regulasi -->
         <a href="{{ route('admin.regulasi.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-purple-100 group-hover:bg-purple-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-purple-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">gavel</span>
             </div>
             <div class="flex-grow">
@@ -27,7 +27,7 @@
 
         <!-- Card 2: Pembinaan -->
         <a href="{{ route('admin.pengajuan-pembinaan.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-emerald-100 group-hover:bg-emerald-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-emerald-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">school</span>
             </div>
             <div class="flex-grow">
@@ -41,7 +41,7 @@
 
         <!-- Card 3: e-Rekomendasi -->
         <a href="{{ route('admin.ajuan.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-blue-100 group-hover:bg-blue-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-blue-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">approval</span>
             </div>
             <div class="flex-grow">
@@ -55,7 +55,7 @@
 
         <!-- Card 4: SK Kades -->
         <a href="{{ route('admin.pjkades.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-amber-100 group-hover:bg-amber-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-amber-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">person</span>
             </div>
             <div class="flex-grow">
@@ -69,7 +69,7 @@
 
         <!-- Card 5: Rencana P3D -->
         <a href="{{ route('admin.rencana-p3d.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-rose-100 group-hover:bg-rose-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-rose-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">event_note</span>
             </div>
             <div class="flex-grow">
@@ -83,7 +83,7 @@
 
         <!-- Card 6: Perangkat Desa -->
         <a href="{{ route('admin.perangkat.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-teal-100 group-hover:bg-teal-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-teal-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">group</span>
             </div>
             <div class="flex-grow">
@@ -97,7 +97,7 @@
 
         <!-- Card 7: Data BPD -->
         <a href="{{ route('admin.bpd.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-indigo-100 group-hover:bg-indigo-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-indigo-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">account_balance</span>
             </div>
             <div class="flex-grow">
@@ -111,7 +111,7 @@
 
         <!-- Card 8: Ajuan BPD -->
         <a href="{{ route('admin.ajuan-bpd.index') }}" class="bg-white rounded-xl border border-slate-200 hover:border-slate-900 p-4 shadow-[0_2px_10px_rgba(0,0,0,0.02)] transition-all hover:shadow-md flex items-center gap-4 relative overflow-hidden group">
-            <div class="w-12 h-12 bg-slate-100 group-hover:bg-[#111827] group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-slate-500 transition-colors">
+            <div class="w-12 h-12 bg-cyan-100 group-hover:bg-cyan-600 group-hover:text-white rounded-lg flex flex-shrink-0 items-center justify-center text-cyan-600 transition-colors">
                 <span class="material-symbols-outlined text-[22px]">how_to_reg</span>
             </div>
             <div class="flex-grow">
@@ -153,7 +153,7 @@
                                 @php
                                     $statusUpper = strtoupper(str_replace('_', ' ', $act->status));
                                     $statusColor = match($statusUpper) {
-                                        'DIREVISI', 'REVISI', 'PERLU REVISI' => 'bg-red-100 text-red-800',
+                                        'DIREVISI', 'REVISI', 'PERLU REVISI', 'DITOLAK', 'DIBATALKAN' => 'bg-red-100 text-red-800',
                                         'SUBMITTED' => 'bg-blue-100 text-blue-800',
                                         'DISETUJUI' => 'bg-blue-100 text-blue-800', 'SELESAI' => 'bg-blue-100 text-blue-800',
                                         'PERLU VERIFIKASI', 'MENUNGGU VERIFIKASI', 'EVALUASI LANJUTAN', 'MENUNGGU' => 'bg-yellow-100 text-yellow-800',

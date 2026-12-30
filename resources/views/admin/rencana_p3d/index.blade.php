@@ -121,49 +121,52 @@
                 <tbody class="bg-white divide-y divide-border">
                     @forelse ($rencana as $item)
                         <tr class="hover:bg-gray-50/50">
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-6 py-2 whitespace-nowrap">
                                 <div class="text-sm font-bold text-ink">Desa {{ $item->desa->nama_desa }}</div>
                                 <div class="text-xs text-muted">Kec. {{ $item->kecamatan->nama_kecamatan ?? '-' }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-6 py-2 whitespace-nowrap">
                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-50 text-rose-800 border border-rose-100">
                                     {{ $item->jumlah_formasi_kosong }} Formasi
                                 </span>
                             </td>
-                            <td class="px-6 py-4">
+                            <td class="px-6 py-2">
                                 <div class="text-sm text-ink max-w-[200px] truncate" title="{{ $item->jabatan_kosong }}">
                                     {{ $item->jabatan_kosong }}
                                 </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-center">
+                            <td class="px-6 py-2 whitespace-nowrap text-center">
                                 <div class="text-sm text-ink font-medium text-center">
-                                    {{ $item->rencana_pelaksanaan_mulai ? $item->rencana_pelaksanaan_mulai->format('d/m/y') : '-' }} s/d {{ $item->rencana_pelaksanaan_selesai ? $item->rencana_pelaksanaan_selesai->format('d/m/y') : '-' }}
+                                    {{ $item->rencana_pelaksanaan_mulai ? $item->rencana_pelaksanaan_mulai->format('d/m/y') : '-' }}
+                                    @if($item->rencana_pelaksanaan_selesai)
+                                        s/d {{ $item->rencana_pelaksanaan_selesai->format('d/m/y') }}
+                                    @endif
                                 </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-6 py-2 whitespace-nowrap">
                                 <div class="text-sm font-bold text-ink">
                                     Rp {{ number_format($item->rencana_anggaran, 0, ',', '.') }}
                                 </div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-6 py-2 whitespace-nowrap">
                                 <div class="text-sm text-ink font-mono">{{ $item->tahun ?? '-' }}</div>
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap">
+                            <td class="px-6 py-2 whitespace-nowrap">
                                 @if($item->status === 'disetujui')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-100 text-blue-800" style="width: 180px;">
-                                        Disetujui Admin
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-blue-100 text-blue-800">
+                                        Disetujui
                                     </span>
                                 @elseif($item->status === 'dikirim')
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-green-100 text-green-800" style="width: 180px;">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-green-100 text-green-800">
                                         Diproses
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-100 text-red-800" style="width: 180px;">
+                                    <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-bold uppercase bg-red-100 text-red-800">
                                         Draft
                                     </span>
                                 @endif
                             </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-medium">
+                            <td class="px-6 py-2 whitespace-nowrap text-center text-sm font-medium">
                                 <a href="{{ route('admin.rencana-p3d.show', $item->id) }}"
                                     class="inline-flex items-center px-2 py-1.5 bg-blue-50 text-blue-600 hover:bg-blue-100 hover:text-blue-700 text-xs font-medium rounded border border-blue-200 transition-all hover:scale-105" title="Detail / Evaluasi">
                                     <span class="material-symbols-outlined text-[16px]">visibility</span>

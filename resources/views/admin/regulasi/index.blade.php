@@ -33,7 +33,7 @@
                                 {{ $reg->no_regulasi ?? '-' }}</td>
                             <td class="px-6 py-4 whitespace-nowrap text-center">
                                 <div class="text-sm font-medium text-ink font-display">{{ $reg->judul }}</div>
-                                <div class="text-xs font-bold text-blue-700 mt-1 capitalize">{{ $reg->tipe }}</div>
+                                <div class="text-xs font-bold text-blue-700 mt-1">{{ $reg->tipe_label }}</div>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-muted">
                                 {{ $reg->tgl_diajukan ? $reg->tgl_diajukan->format('d/m/y') : '-' }}

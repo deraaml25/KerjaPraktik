@@ -11,8 +11,9 @@
         </a>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @if(session('success') || session('error'))
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const posisi = '{{ session("posisi_baru") }}';
@@ -184,7 +185,7 @@
                     @csrf
                     <label class="block text-sm font-display font-semibold text-ink mb-2">Catatan Admin</label>
                     
-                    <textarea name="catatan_admin" rows="3" placeholder="Tulis catatan jika ada berkas yang kurang/salah" 
+                    <textarea id="catatan_admin_pjkades" name="catatan_admin" rows="3" placeholder="Tulis catatan jika ada berkas yang kurang/salah" 
                               class="w-full text-sm rounded-lg border-border focus:ring-primary focus:border-primary placeholder-gray-400">{{ old('catatan_admin', $pjkades->catatan_admin) }}</textarea>
                               
                     <div class="mt-3 text-right">
@@ -261,11 +262,11 @@
                         </form>
                         @endif
 
-                        <form action="{{ route('admin.pjkades.disposisi', $pjkades->id) }}" method="POST">
+                        <form action="{{ route('admin.pjkades.disposisi', $pjkades->id) }}" method="POST" id="form-revisi-pjkades">
                             @csrf
                             <input type="hidden" name="posisi_surat" value="Berkas Diterima">
                             <input type="hidden" name="status_baru" value="direvisi">
-                            <button type="submit"
+                            <button type="button" onclick="konfirmasiRevisiPjkades()"
                                 class="w-full py-2 px-3 bg-white border border-red-300 text-red-600 rounded text-xs font-medium hover:bg-red-50 transition-colors flex items-center justify-center shadow-sm" title="Kembalikan ke awal (Butuh Revisi)">
                                 Revisi
                             </button>
@@ -281,6 +282,42 @@
 
     @push('scripts')
         <script>
+            function konfirmasiRevisiPjkades() {
+                const catatan = document.getElementById('catatan_admin_pjkades').value.trim();
+                if (!catatan) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Catatan belum diisi!',
+                        text: 'Isi "Catatan Admin" dulu sebelum mengembalikan untuk revisi.',
+                        toast: true,
+                        position: 'top',
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true,
+                    });
+                    document.getElementById('catatan_admin_pjkades').focus();
+                    document.getElementById('catatan_admin_pjkades').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Kembalikan untuk Revisi?',
+                    text: 'Ajuan akan dikembalikan ke Front Office.',
+                    toast: true,
+                    position: 'top',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya',
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: '#dc2626',
+                    timer: 8000,
+                    timerProgressBar: true,
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('form-revisi-pjkades').submit();
+                    }
+                });
+            }
+
             function previewFile(url) {
                 document.getElementById('pdf-empty-state').classList.add('hidden');
                 const iframe = document.getElementById('pdf-iframe');

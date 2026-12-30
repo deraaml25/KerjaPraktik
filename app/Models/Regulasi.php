@@ -30,4 +30,14 @@ class Regulasi extends Model
     {
         return $this->belongsTo(Desa::class);
     }
+
+    public function getTipeLabelAttribute()
+    {
+        return match ($this->tipe) {
+            'sk_kades' => 'SK Kades',
+            'perkades' => 'Perkades',
+            'perdes' => 'Perdes',
+            default => ucfirst(str_replace('_', ' ', $this->tipe)),
+        };
+    }
 }

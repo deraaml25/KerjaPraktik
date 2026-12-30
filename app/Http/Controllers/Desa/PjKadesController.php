@@ -22,6 +22,7 @@ class PjKadesController extends Controller
         $pjkades = PjKades::withoutGlobalScopes()
             ->with(['alasanPemberhentian', 'checklists'])
             ->where('desa_id', $desaId)
+            ->whereNotIn('status', ['draft'])
             ->latest()
             ->paginate(15);
 

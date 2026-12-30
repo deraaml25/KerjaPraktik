@@ -14,8 +14,9 @@
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     @if(session('success'))
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
         <script>
             document.addEventListener('DOMContentLoaded', function() {
                 const posisi = '{{ session("posisi_baru") }}';
@@ -163,7 +164,7 @@
                 </div>
                 <form action="{{ route('admin.ajuan-bpd.catatan', $ajuanBpd->id) }}" method="POST" class="p-5">
                     @csrf
-                    <textarea name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan perbaikan jika ada dokumen yang kurang lengkap">{{ $ajuanBpd->catatan_admin }}</textarea>
+                    <textarea id="catatan_admin_bpd" name="catatan_admin" rows="3" class="w-full text-sm border-gray-300 rounded-md focus:border-primary focus:ring focus:ring-primary/20" placeholder="Tuliskan catatan perbaikan jika ada dokumen yang kurang lengkap">{{ $ajuanBpd->catatan_admin }}</textarea>
                     <div class="mt-3 text-right">
                         <button type="submit" class="px-4 py-2 bg-primary hover:bg-primary-light text-white text-xs font-medium rounded shadow-sm transition-colors">Kirim Catatan & Minta Revisi</button>
                     </div>
@@ -224,10 +225,10 @@
                         </form>
                         @endif
 
-                        <form action="{{ route('admin.ajuan-bpd.disposisi', $ajuanBpd->id) }}" method="POST">
+                        <form action="{{ route('admin.ajuan-bpd.disposisi', $ajuanBpd->id) }}" method="POST" id="form-revisi-bpd">
                             @csrf
                             <input type="hidden" name="tahapan" value="revisi">
-                            <button type="button" onclick="const note = prompt('Masukkan catatan revisi:'); if(note) { this.form.insertAdjacentHTML('beforeend', '<input type=\'hidden\' name=\'catatan\' value=\''+note+'\'>'); this.form.submit(); }"
+                            <button type="button" onclick="konfirmasiRevisiBpd()"
                                 class="w-full py-2 px-3 bg-white border border-red-200 text-red-600 rounded text-xs font-medium hover:bg-red-50 transition-colors flex items-center justify-center shadow-sm">
                                 Revisi
                             </button>
@@ -241,6 +242,42 @@
 
     @push('scripts')
         <script>
+            function konfirmasiRevisiBpd() {
+                const catatan = document.getElementById('catatan_admin_bpd').value.trim();
+                if (!catatan) {
+                    Swal.fire({
+                        icon: 'warning',
+                        title: 'Catatan belum diisi!',
+                        text: 'Isi "Catatan Perbaikan Desa" dulu sebelum mengembalikan untuk revisi.',
+                        toast: true,
+                        position: 'top',
+                        showConfirmButton: false,
+                        timer: 3000,
+                        timerProgressBar: true,
+                    });
+                    document.getElementById('catatan_admin_bpd').focus();
+                    document.getElementById('catatan_admin_bpd').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
+                }
+                Swal.fire({
+                    icon: 'warning',
+                    title: 'Kembalikan untuk Revisi?',
+                    text: 'Ajuan akan dikembalikan ke desa.',
+                    toast: true,
+                    position: 'top',
+                    showCancelButton: true,
+                    confirmButtonText: 'Ya',
+                    cancelButtonText: 'Batal',
+                    confirmButtonColor: '#dc2626',
+                    timer: 8000,
+                    timerProgressBar: true,
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        document.getElementById('form-revisi-bpd').submit();
+                    }
+                });
+            }
+
             function previewFile(url, title) {
                 document.getElementById('pdf-empty-state').classList.add('hidden');
                 const iframe = document.getElementById('pdf-iframe');
