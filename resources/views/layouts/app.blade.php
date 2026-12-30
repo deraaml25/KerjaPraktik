@@ -50,10 +50,22 @@
         <!-- Chart.js -->
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     </head>
-    <body class="font-sans antialiased bg-[#f8fafc] text-slate-900 flex h-screen overflow-hidden text-sm">
+    <body x-data="{ sidebarOpen: false }" class="font-sans antialiased bg-[#f8fafc] text-slate-900 flex h-screen overflow-hidden text-sm">
         
+        <!-- MOBILE BACKDROP -->
+        <div x-show="sidebarOpen" style="display: none;"
+            x-transition:enter="transition-opacity ease-linear duration-200"
+            x-transition:enter-start="opacity-0"
+            x-transition:enter-end="opacity-100"
+            x-transition:leave="transition-opacity ease-linear duration-200"
+            x-transition:leave-start="opacity-100"
+            x-transition:leave-end="opacity-0"
+            @click="sidebarOpen = false"
+            class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-40 lg:hidden"></div>
+
         <!-- SIDEBAR -->
-        <aside class="flex-shrink-0 flex flex-col z-30 relative w-[260px] bg-[#0A1A3A] h-screen rounded-tr-[32px] rounded-br-[32px] shadow-xl overflow-hidden transition-all duration-300">
+        <aside :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
+            class="fixed inset-y-0 left-0 lg:static flex-shrink-0 flex flex-col z-50 lg:z-30 w-[260px] bg-[#0A1A3A] h-screen rounded-tr-[32px] rounded-br-[32px] shadow-xl overflow-hidden transition-transform duration-300 ease-in-out">
             <!-- Background Kiri (Icon Rail) -->
             <div class="absolute left-0 top-0 w-[60px] h-full bg-[#738FB9] z-0 shadow-md"></div>
 
@@ -115,12 +127,15 @@
         <!-- MAIN CONTENT -->
         <div class="flex-1 flex flex-col relative z-10 overflow-hidden bg-[#f8fafc]">
             <!-- Top App Bar -->
-            <div class="sticky top-0 z-40 px-6 pt-5 pb-2 bg-[#f8fafc]">
+            <div class="sticky top-0 z-30 px-4 sm:px-6 pt-4 sm:pt-5 pb-2 bg-[#f8fafc]">
                 <div class="flex items-center gap-3">
+                    <button type="button" @click="sidebarOpen = !sidebarOpen" class="lg:hidden w-10 h-10 rounded-xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-center text-slate-700 hover:bg-slate-50 transition-colors flex-shrink-0" aria-label="Buka menu">
+                        <span class="material-symbols-outlined text-[22px]">menu</span>
+                    </button>
                     @hasSection('back-button')
                         @yield('back-button')
                     @endif
-                    <header class="flex-1 flex items-center justify-between px-5 py-3 bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-slate-200/60 transition-all duration-200">
+                    <header class="flex-1 flex items-center justify-between px-4 sm:px-5 py-3 bg-white rounded-xl shadow-[0_2px_10px_rgba(0,0,0,0.02)] border border-slate-200/60 transition-all duration-200 min-w-0">
                         <div class="flex items-center gap-3">
                             <div class="w-1 h-6 bg-[#738FB9] rounded-full"></div>
                             <div class="flex flex-col">
